@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elevats</title>
+<meta name="claude:search" content="Site da Elevats, empresa de marketing e gestão comercial para negócios que vendem pelo Discord, com linguagem jovem. O site imita um servidor de chat: canais na lateral, cada seção é um canal com mensagens do bot da Elevats, reações, cargos de nicho pesquisáveis, cartas de serviço, quiz em botões e uma caixa de mensagem que responde. Visual escuro com azul elétrico e coral, cheio de animações.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Bootstrap 5 (opcional): pode entrar aqui, antes do style.css, ou depois do mursa-footer.css. O visual não muda.
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"> -->
+<link rel="stylesheet" href="/elevats/assets/css/style.css">
+<link rel="stylesheet" href="/elevats/css/mursa-footer.css">
+</head>
+<body>
+
+<div id="bar"></div><div id="cur"></div>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="sh"><svg class="lm" viewBox="0 0 120 120" aria-hidden="true"><path d="M26 8h68a18 18 0 0 1 18 18v52a18 18 0 0 1-18 18H54l-24 18V96h-4A18 18 0 0 1 8 78V26A18 18 0 0 1 26 8z" fill="#2140ff"/><path d="M38 74 60 54l22 20" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 50 60 30l22 20" fill="none" stroke="#ff5b3a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lw">Elevats</span></div>
+    <nav class="chs" id="chs" aria-label="Canais do site"></nav>
+    <div class="me"><div class="av">TU</div><div><b>Visitante</b><small>procurando crescer</small></div></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main>
+    <div class="tbar">
+      <button id="menu" type="button" aria-label="Abrir canais">☰</button>
+      <svg class="lm tlm" viewBox="0 0 120 120" aria-hidden="true"><path d="M26 8h68a18 18 0 0 1 18 18v52a18 18 0 0 1-18 18H54l-24 18V96h-4A18 18 0 0 1 8 78V26A18 18 0 0 1 26 8z" fill="#2140ff"/><path d="M38 74 60 54l22 20" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 50 60 30l22 20" fill="none" stroke="#ff5b3a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="hn"><i>#</i><span id="hname">boas-vindas</span></div>
+      <div class="tp" id="htopic">Começa por aqui</div>
+      <div class="r"><button id="anim" type="button" title="Ligar ou desligar animações">Animações: ligadas</button><a class="cta p dc" href="#">Orçamento <span class="free">grátis</span></a></div>
+    </div>
+
+<div class="feed">
+
+<section class="chan hero" id="boas-vindas" data-n="boas-vindas" data-t="Começa por aqui">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px"><span class="cn"><i>#</i>boas-vindas <em>1/11</em></span><span style="display:inline-flex;align-items:center;gap:10px"><svg class="lm" style="width:40px;height:40px" viewBox="0 0 120 120" aria-hidden="true"><path d="M26 8h68a18 18 0 0 1 18 18v52a18 18 0 0 1-18 18H54l-24 18V96h-4A18 18 0 0 1 8 78V26A18 18 0 0 1 26 8z" fill="#2140ff"/><path d="M38 74 60 54l22 20" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 50 60 30l22 20" fill="none" stroke="#ff5b3a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font:800 22px Unbounded,Inter,sans-serif;letter-spacing:-.03em">Elevats</span></span></div>
+  <div class="m ap">
+    <div class="av elv"><svg viewBox="0 0 120 120"><path d="M30 84 60 56l30 28" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 56 60 28l30 28" fill="none" stroke="#ff5b3a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="mb">
+      <div class="mh"><b>Elevats</b><span class="bot">BOT</span><time class="tm"></time></div>
+      <div class="hg">
+        <div>
+          <h1 id="h1">Teu Discord tá cheio. Tua <span class="hl">carteira</span> tá vazia.</h1>
+          <p class="intro">A Elevats transforma teu servidor num lugar que <b style="color:var(--ink)">vende de verdade</b>: chega gente certa, o produto aparece bonito e comprar fica fácil.</p>
+          <div class="cta-row"><a class="cta p" href="#diagnostico" data-go="diagnostico">Fazer meu diagnóstico</a><a class="cta g" href="#a-real" data-go="a-real">Será que é meu caso?</a></div>
+          <div class="clock">Tu tá aqui faz <b id="clk">00:00</b>. Teu concorrente tá vendendo enquanto isso.</div>
+        </div>
+        <div>
+          <div class="mkw"><div class="mk" id="mk">
+            <div class="mt"><i></i><i></i><i></i><div class="tog" role="group" aria-label="Comparar servidor"><button id="bA" class="on" type="button">Hoje</button><button id="bB" type="button">Com Elevats</button></div></div>
+            <div class="mbody"><div class="ms" id="ms"></div><div class="mch" id="mch"></div></div>
+            <div class="mst" id="mst"></div>
+          </div></div>
+          <p class="cap">Servidor de exemplo. Aperta os botões e compara.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chan" id="a-real" data-n="a-real" data-t="Marca o que acontece contigo">
+  <header class="cb" style="--a:#ff5b3a"><div class="cbt"><span class="cn"><i>#</i>a-real <em>2/11</em></span><h2>A real</h2><p>Marca o que acontece no teu servidor e vê quanta venda tá escapando.</p></div><div class="cbi" aria-hidden="true"><svg viewBox="0 0 220 170"><ellipse cx="110" cy="158" rx="70" ry="8" fill="#000" opacity=".3"/><path d="M50 40h120l-16 100H66z" fill="#2140ff"/><path d="M50 40h120l-4 22H54z" fill="#4a63ff"/><ellipse cx="110" cy="40" rx="60" ry="10" fill="#1830c4"/><circle cx="92" cy="36" r="9" fill="#ffc46b"/><circle cx="112" cy="33" r="9" fill="#ffd38a"/><circle cx="128" cy="38" r="9" fill="#ffc46b"/><circle cx="82" cy="112" r="5" fill="#0b0c19"/><circle cx="130" cy="122" r="5" fill="#0b0c19"/><g class="drip"><circle cx="82" cy="126" r="6" fill="#ffc46b"/><circle cx="130" cy="136" r="6" fill="#ffd38a"/></g></svg></div></header>
+  <div class="pg">
+    <div id="pains"></div>
+    <div class="meter">
+      <div class="m ap"><div class="av elv"><svg viewBox="0 0 120 120"><path d="M30 84 60 56l30 28" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 56 60 28l30 28" fill="none" stroke="#ff5b3a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="mb"><div class="mh"><b>Elevats</b><span class="bot">BOT</span><time class="tm"></time></div>
+          <div class="emb co" aria-live="polite"><b>Medidor de venda perdida</b><div class="bar2"><i id="pbar"></i></div><div id="pnum">0/10</div><p id="ptxt"></p><a class="cta p dc" href="#" style="width:100%">Fazer orçamento <span class="free">grátis</span></a><p class="free-note">✓ Orçamento 100% grátis e sem compromisso, direto no Discord.</p><p class="note" style="margin:10px 0 0">Brincadeira de autoavaliação, não mede teu faturamento.</p></div>
+        </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="chan" id="o-que-e" data-n="o-que-é" data-t="Quem é a Elevats">
+  <header class="cb" style="--a:#2140ff"><div class="cbt"><span class="cn"><i>#</i>o-que-é <em>3/11</em></span><h2>O que é a Elevats</h2><p>Resumão de quem a gente é, em 10 segundos.</p></div><div class="cbi" aria-hidden="true"><svg viewBox="0 0 220 170"><g class="flo"><rect x="30" y="56" width="110" height="74" rx="14" fill="#2a2d5a" transform="rotate(-8 85 93)"/><rect x="56" y="44" width="110" height="74" rx="14" fill="#3a3e75" transform="rotate(-3 111 81)"/><rect x="82" y="34" width="116" height="80" rx="14" fill="#2140ff"/><path d="M98 62l26-16 26 16" fill="none" stroke="#f2f3ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="124" cy="88" r="6" fill="#ff5b3a"/><rect x="96" y="98" width="60" height="6" rx="3" fill="#ffffff66"/></g><circle cx="186" cy="30" r="16" fill="#ff5b3a"/><path d="M178 30l6 6 10-12" fill="none" stroke="#0b0c19" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></header>
+  <div class="m w"><div class="av elv"><svg viewBox="0 0 120 120"><path d="M30 84 60 56l30 28" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 56 60 28l30 28" fill="none" stroke="#ff5b3a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="mb"><div class="mh"><b>Elevats</b><span class="bot">BOT</span><time class="tm"></time></div>
+      <p>A gente cuida do marketing e das vendas de quem vende pelo Discord. Acha onde a venda tá travando, monta o plano, faz acontecer e acompanha o resultado.</p>
+      <p class="quote">A gente transforma <em>comunidade</em> em <em>negócio</em>.</p>
+      <div class="vs" style="margin-top:20px">
+        <div class="no"><b>Divulga e some</b>Posta teu link em todo canto e nem olha se vendeu.</div>
+        <div class="no"><b>Só designer</b>Te entrega um banner bonito e pronto. Venda que é bom, nada.</div>
+        <div class="yes"><b>Elevats</b>Estratégia, execução e acompanhamento. Do começo até o cliente pagar.</div>
+      </div>
+    </div></div>
+</section>
+
+<section class="chan" id="funil" data-n="funil" data-t="Membro não paga boleto">
+  <header class="cb" style="--a:#7186ff"><div class="cbt"><span class="cn"><i>#</i>funil <em>4/11</em></span><h2>Membro não paga boleto. Cliente paga.</h2><p>Encher o servidor não resolve. Fazer a pessoa comprar, sim.</p></div><div class="cbi" aria-hidden="true"><svg viewBox="0 0 220 170"><g class="fall"><circle cx="70" cy="14" r="6" fill="#7186ff"/><circle cx="110" cy="8" r="6" fill="#7186ff"/><circle cx="150" cy="16" r="6" fill="#7186ff"/><circle cx="92" cy="22" r="6" fill="#7186ff"/><circle cx="130" cy="26" r="6" fill="#7186ff"/></g><path d="M36 40h148l-52 56v40l-44 14v-54z" fill="#2140ff"/><path d="M36 40h148l-8 10H44z" fill="#4a63ff"/><g class="coin"><circle cx="110" cy="158" r="10" fill="#ffc46b"/><text x="110" y="163" text-anchor="middle" font-size="13" font-weight="900" fill="#8a5300" font-family="Inter">$</text></g></svg></div></header>
+  <div class="m w"><div class="av elv"><svg viewBox="0 0 120 120"><path d="M30 84 60 56l30 28" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 56 60 28l30 28" fill="none" stroke="#ff5b3a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="mb"><div class="mh"><b>Elevats</b><span class="bot">BOT</span><time class="tm"></time></div>
+      <div class="emb">
+        <div class="tog" role="group" aria-label="Comparar funil" style="margin:0;display:inline-flex"><button id="fA" class="on" type="button">Só divulgação</button><button id="fB" type="button">Do jeito Elevats</button></div>
+        <div class="fn" id="fn"></div>
+        <p class="note" style="margin:12px 0 0">Ilustração, não são números de clientes reais.</p>
+      </div>
+      <div class="two">
+        <div><b>Trazer gente certa</b><p>Parcerias e campanhas onde teu público de verdade está. Gente com cara de cliente.</p></div>
+        <div><b>Fazer essa gente comprar</b><p>Canais arrumados, texto que vende, produto bem mostrado e motivo pra voltar.</p></div>
+      </div>
+    </div></div>
+</section>
+
+<section class="chan" id="servicos" data-n="serviços" data-t="Tudo que a gente faz">
+  <header class="cb" style="--a:#ff5b3a"><div class="cbt"><span class="cn"><i>#</i>serviços <em>5/11</em></span><h2>Serviços</h2><p>8 serviços pra contratar solto ou tudo junto. Toca nas cartas pra virar.</p></div><div class="cbi" aria-hidden="true"><svg viewBox="0 0 220 170"><rect x="30" y="20" width="74" height="60" rx="14" fill="#2140ff" class="t1"/><rect x="116" y="20" width="74" height="60" rx="14" fill="#2a2d5a" class="t2"/><rect x="30" y="92" width="74" height="60" rx="14" fill="#2a2d5a" class="t2"/><rect x="116" y="92" width="74" height="60" rx="14" fill="#ff5b3a" class="t1"/><path d="M52 50h30M52 60h20" stroke="#f2f3ff" stroke-width="5" stroke-linecap="round"/><circle cx="153" cy="50" r="13" fill="none" stroke="#7186ff" stroke-width="5"/><path d="M48 132l12-14 10 8 16-18" fill="none" stroke="#7186ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M140 112l14 10-14 10z" fill="#0b0c19"/></svg></div></header>
+  <div class="m w"><div class="av elv"><svg viewBox="0 0 120 120"><path d="M30 84 60 56l30 28" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 56 60 28l30 28" fill="none" stroke="#ff5b3a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="mb"><div class="mh"><b>Elevats</b><span class="bot">BOT</span><time class="tm"></time></div>
+      <div class="sg" id="sg"></div>
+    </div></div>
+</section>
+
+<section class="chan" id="metodo" data-n="método" data-t="Como a gente trabalha">
+  <header class="cb" style="--a:#2140ff"><div class="cbt"><span class="cn"><i>#</i>método <em>6/11</em></span><h2>Nada de achismo. Tem método.</h2><p>5 passos, sempre na mesma ordem. Toca em cada um.</p></div><div class="cbi" aria-hidden="true"><svg viewBox="0 0 220 170"><g class="spin" style="transform-origin:110px 85px"><circle cx="110" cy="85" r="58" fill="none" stroke="#3a3e75" stroke-width="10" stroke-dasharray="60 31"/></g><circle cx="110" cy="27" r="13" fill="#ff5b3a"/><circle cx="165" cy="67" r="13" fill="#2140ff"/><circle cx="144" cy="132" r="13" fill="#2140ff"/><circle cx="76" cy="132" r="13" fill="#2140ff"/><circle cx="55" cy="67" r="13" fill="#2140ff"/><circle cx="110" cy="85" r="26" fill="#f2f3ff"/><path d="M98 87l8 8 16-18" fill="none" stroke="#2140ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></header>
+  <div class="m w"><div class="av elv"><svg viewBox="0 0 120 120"><path d="M30 84 60 56l30 28" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 56 60 28l30 28" fill="none" stroke="#ff5b3a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="mb"><div class="mh"><b>Elevats</b><span class="bot">BOT</span><time class="tm"></time></div>
+      <div class="thread" id="thread"></div>
+    </div></div>
+</section>
+
+<section class="chan" id="nichos" data-n="nichos" data-t="Pega teu cargo">
+  <header class="cb" style="--a:#a3e635"><div class="cbt"><span class="cn"><i>#</i>nichos <em>7/11</em></span><h2>Pega teus cargos</h2><p>Pega quantos cargos quiser. Spoiler: a gente atende todos.</p></div><div class="cbi" aria-hidden="true"><svg viewBox="0 0 220 170"><g class="flo"><rect x="20" y="24" width="96" height="30" rx="8" fill="#2a2d5a"/><circle cx="38" cy="39" r="7" fill="#7186ff"/><rect x="52" y="35" width="50" height="8" rx="4" fill="#ffffff55"/><rect x="104" y="64" width="100" height="30" rx="8" fill="#ff5b3a"/><circle cx="122" cy="79" r="7" fill="#0b0c19"/><rect x="136" y="75" width="54" height="8" rx="4" fill="#00000055"/><rect x="34" y="104" width="92" height="30" rx="8" fill="#2a2d5a"/><circle cx="52" cy="119" r="7" fill="#a3e635"/><rect x="66" y="115" width="46" height="8" rx="4" fill="#ffffff55"/><rect x="138" y="118" width="64" height="30" rx="8" fill="#2a2d5a"/><circle cx="156" cy="133" r="7" fill="#f472b6"/><rect x="134" y="20" width="62" height="30" rx="8" fill="#2a2d5a"/><circle cx="152" cy="35" r="7" fill="#22d3ee"/></g></svg></div></header>
+  <div class="m w"><div class="av elv"><svg viewBox="0 0 120 120"><path d="M30 84 60 56l30 28" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 56 60 28l30 28" fill="none" stroke="#ff5b3a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="mb"><div class="mh"><b>Elevats</b><span class="bot">BOT</span><time class="tm"></time></div>
+      <div class="emb">
+        <div class="nh"><p style="margin:0;max-width:54ch">Vende no Discord? Tem estratégia pra ti. De GTA RP a criador +18, de loja de streetwear a curso de programação, cada nicho ganha linguagem e campanha próprias.</p><div style="text-align:right"><div id="ncount">0</div><div class="note">nichos atendidos</div></div></div>
+        <div class="nq"><label for="nqi" style="position:absolute;left:-9999px">Procurar nicho</label><input id="nqi" type="search" placeholder="Procura teu nicho: FiveM, streamer, curso, loja…" autocomplete="off"></div>
+        <div class="cats" id="cats"></div>
+        <div class="roles" id="roles"></div>
+        <p class="note" id="pick" style="margin:12px 0 0">Toca nos cargos pra pegar. Pode pegar quantos quiser.</p>
+        <div id="pickcta" aria-live="polite"></div>
+        <p class="n18"><b>+18</b> Só atendemos negócios adultos legais, consensuais, feitos por e para maiores de 18 anos, com verificação de idade.</p>
+      </div>
+    </div></div>
+</section>
+
+<section class="chan" id="sem-milagre" data-n="sem-milagre" data-t="O papo reto">
+  <header class="cb" style="--a:#2140ff"><div class="cbt"><span class="cn"><i>#</i>sem-milagre <em>8/11</em></span><h2>Quem promete milagre tá mentindo</h2><p>O que a Elevats entrega de verdade, sem enrolação.</p></div><div class="cbi" aria-hidden="true"><svg viewBox="0 0 220 170"><path d="M110 14l58 22v42c0 36-26 62-58 76-32-14-58-40-58-76V36z" fill="#2140ff"/><path d="M110 14l58 22v42c0 36-26 62-58 76z" fill="#1830c4"/><path d="M84 84l18 18 36-40" fill="none" stroke="#f2f3ff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" class="draw"/><circle cx="180" cy="34" r="12" fill="#ff5b3a" class="flo"/></svg></div></header>
+  <div class="m w"><div class="av elv"><svg viewBox="0 0 120 120"><path d="M30 84 60 56l30 28" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 56 60 28l30 28" fill="none" stroke="#ff5b3a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="mb"><div class="mh"><b>Elevats</b><span class="bot">BOT</span><time class="tm"></time></div>
+      <div class="cmp" id="cmp"></div>
+      <div class="rg">
+        <div class="rc"><b>Zero promessa de milagre</b><p>A gente não garante faturamento. Garante diagnóstico sério, plano e ajuste com base nos números.</p></div>
+        <div class="rc"><b>O que dá pra medir, a gente mede</b><p>Membros novos, de onde vieram, cliques, vendas por dia. O que não dá pra rastrear, a gente avisa.</p></div>
+        <div class="rc"><b>Tudo dentro das regras</b><p>LGPD, regras do Discord, direitos de imagem e autorais. Sem atalho que coloque teu servidor em risco.</p></div>
+      </div>
+    </div></div>
+</section>
+
+<section class="chan" id="diagnostico" data-n="diagnóstico" data-t="Teu pré-diagnóstico em 4 cliques">
+  <header class="cb" style="--a:#ff5b3a"><div class="cbt"><span class="cn"><i>#</i>diagnóstico <em>9/11</em></span><h2>Diagnóstico grátis</h2><p>4 perguntas rápidas e tu já sabe por onde começar.</p></div><div class="cbi" aria-hidden="true"><svg viewBox="0 0 220 170"><rect x="40" y="18" width="110" height="140" rx="14" fill="#2a2d5a"/><rect x="72" y="10" width="46" height="18" rx="7" fill="#ff5b3a"/><g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M58 52l7 7 12-13" stroke="#a3e635"/><path d="M58 84l7 7 12-13" stroke="#a3e635"/><path d="M58 116l7 7 12-13" stroke="#3a3e75"/></g><rect x="88" y="50" width="46" height="8" rx="4" fill="#ffffff44"/><rect x="88" y="82" width="40" height="8" rx="4" fill="#ffffff44"/><rect x="88" y="114" width="44" height="8" rx="4" fill="#ffffff22"/><g class="flo"><circle cx="160" cy="112" r="26" fill="none" stroke="#2140ff" stroke-width="10"/><path d="M178 130l22 22" stroke="#2140ff" stroke-width="12" stroke-linecap="round"/><circle cx="160" cy="112" r="16" fill="#7186ff44"/></g></svg></div></header>
+  <div class="m w"><div class="av elv"><svg viewBox="0 0 120 120"><path d="M30 84 60 56l30 28" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 56 60 28l30 28" fill="none" stroke="#ff5b3a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="mb"><div class="mh"><b>Elevats</b><span class="bot">BOT</span><time class="tm"></time></div>
+      <div class="emb co" id="qz" aria-live="polite"></div>
+    </div></div>
+</section>
+<canvas id="conf"></canvas>
+
+<section class="chan" id="duvidas" data-n="dúvidas" data-t="Perguntas frequentes">
+  <header class="cb" style="--a:#7186ff"><div class="cbt"><span class="cn"><i>#</i>dúvidas <em>10/11</em></span><h2>Dúvidas</h2><p>As perguntas que todo mundo manda.</p></div><div class="cbi" aria-hidden="true"><svg viewBox="0 0 220 170"><g class="flo"><path d="M24 30h110a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14H64l-24 20v-20H24a14 14 0 0 1-14-14V44a14 14 0 0 1 14-14z" fill="#2140ff"/><text x="79" y="84" text-anchor="middle" font-size="46" font-weight="900" fill="#f2f3ff" font-family="Inter">?</text></g><g class="flo2"><path d="M196 74H118a12 12 0 0 0-12 12v36a12 12 0 0 0 12 12h46l20 16v-16h12a12 12 0 0 0 12-12V86a12 12 0 0 0-12-12z" fill="#ff5b3a"/><path d="M134 104l10 10 20-22" fill="none" stroke="#0b0c19" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div></header>
+  <div class="m w"><div class="av elv"><svg viewBox="0 0 120 120"><path d="M30 84 60 56l30 28" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 56 60 28l30 28" fill="none" stroke="#ff5b3a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="mb"><div class="mh"><b>Elevats</b><span class="bot">BOT</span><time class="tm"></time></div><div id="fq"></div></div></div>
+</section>
+
+<section class="chan" id="bora" data-n="bora" data-t="Chama a Elevats">
+  <div class="last w">
+    <span class="o" style="width:260px;height:260px;left:-80px;top:-90px"></span><span class="o" style="width:200px;height:200px;right:-60px;bottom:-70px;animation-delay:-4s"></span>
+    <h2>Teu concorrente já tá se organizando. E tu?</h2>
+    <p>Cada semana com o servidor bagunçado é cliente entrando, olhando e comprando em outro lugar.</p>
+    <a class="cta dc" href="#">Fazer meu orçamento no Discord <span class="free">grátis</span></a>
+    <p class="free-note">✓ É grátis e sem compromisso. Tu só paga se fechar o projeto.</p>
+  </div>
+</section>
+
+<div class="compose" id="compose" role="dialog" aria-label="Perguntar pro bot da Elevats">
+  <div class="ct">Pergunta pro bot da Elevats<button type="button" id="cclose" aria-label="Fechar">✕</button></div>
+  <div class="dock" id="dock" aria-live="polite"></div>
+  <form class="cin" id="cform"><label for="cmsg" style="position:absolute;left:-9999px">Mensagem</label><input id="cmsg" placeholder="Ex: quanto custa?" autocomplete="off"><button type="submit">Enviar</button></form>
+</div>
+</div>
+  </main>
+<button id="ask" type="button"><span><svg viewBox="0 0 120 120"><path d="M30 84 60 56l30 28" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 56 60 28l30 28" fill="none" stroke="#ff5b3a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Pergunta pro bot</button>
+</div>
+<div id="toast" role="status"></div>
+
+<footer class="mursa-footer mursa-footer--cols">
+  <div class="mursa-footer__wrap">
+    <div class="mursa-footer__brand">
+      <a class="mursa-footer__logo" href="https://mursagroup.com/" target="_blank" rel="noopener" aria-label="Mursa Group (abre o site da Mursa Group)">
+        <img src="/elevats/assets/img/mursa-group-logo.png" alt="Mursa Group" width="758" height="520">
+      </a>
+      <p class="mursa-footer__tag">Qualidade que define nossa identidade.</p>
+      <ul class="mursa-social">
+      <li><a class="mursa-social__a mursa-social__a--ig" href="https://www.instagram.com/mursagroup/" target="_blank" rel="noopener" aria-label="Mursa Group no Instagram (abre em nova aba)"><span class="mursa-social__txt">Instagram</span></a></li>
+      <li><a class="mursa-social__a mursa-social__a--yt" href="https://www.youtube.com/@mursagroup" target="_blank" rel="noopener" aria-label="Mursa Group no YouTube (abre em nova aba)"><span class="mursa-social__txt">YouTube</span></a></li>
+      <li><a class="mursa-social__a mursa-social__a--tt" href="https://tiktok.com/@mursagroup" target="_blank" rel="noopener" aria-label="Mursa Group no TikTok (abre em nova aba)"><span class="mursa-social__txt">TikTok</span></a></li>
+      <li><a class="mursa-social__a mursa-social__a--x" href="https://x.com/mursagroup" target="_blank" rel="noopener" aria-label="Mursa Group no X (abre em nova aba)"><span class="mursa-social__txt">X</span></a></li>
+    </ul>
+    </div>
+    <nav class="mursa-footer__col" aria-label="Legal">
+      <p class="mursa-footer__h">Legal</p>
+      <ul><li><a href="https://www.mursagroup.com/footer/termos.html">Termos de uso</a></li><li><a href="https://www.mursagroup.com/footer/privacidade.html">Privacidade e segurança</a></li><li><a href="https://www.mursagroup.com/footer/cookies.html">Cookies</a></li></ul>
+    </nav>
+    <nav class="mursa-footer__col" aria-label="Compras">
+      <p class="mursa-footer__h">Compras</p>
+      <ul><li><a href="https://www.mursagroup.com/footer/compras.html">Compras e reembolso</a></li><li><a href="https://www.mursagroup.com/footer/afiliados.html">Programa de afiliados</a></li><li><a href="https://www.mursagroup.com/footer/aviso.html">Aviso legal</a></li></ul>
+    </nav>
+    <nav class="mursa-footer__col" aria-label="Site">
+      <p class="mursa-footer__h">Site</p>
+      <ul><li><a href="https://www.mursagroup.com/footer/propriedade.html">Propriedade intelectual</a></li><li><a href="https://www.mursagroup.com/footer/acessibilidade.html">Acessibilidade</a></li><li><a href="https://www.mursagroup.com/footer/mapa.html">Mapa do site</a></li></ul>
+    </nav>
+  </div>
+  <div class="mursa-footer__bottom">
+    <p class="mursa-footer__copy">© 2027 <strong>Mursa Group</strong>. Todos os direitos reservados.</p>
+  </div>
+</footer>
+<script src="/elevats/assets/js/main.js"></script>
+</body>
+</html>

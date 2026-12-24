@@ -1,0 +1,116 @@
+/* =====================================================================
+   Rodapé padrão Mursa Group · modelo em colunas
+   Logo + slogan + redes | Legal | Compras | Site, e direitos embaixo.
+   Compatível com Bootstrap 5: nomes de classe próprios (mursa-*) e cores
+   explícitas em todos os estados, carregado antes ou depois do Bootstrap.
+   ===================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&display=swap");
+
+.mursa-footer {
+  --mf-gold: #ffd2a2;            /* cor da logo da Mursa Group */
+  --mf-text: #a3a9ac;            /* cinza neutro */
+  --mf-line: rgba(255, 255, 255, .09);
+  --mf-ring: rgba(255, 255, 255, .14);
+  --mf-pad: clamp(20px, 4.5vw, 64px);
+  background: #021714;
+  padding-bottom: 1.75rem;
+  font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--mf-text, #a3a9ac);
+}
+.mursa-footer *, .mursa-footer *::before, .mursa-footer *::after { box-sizing: border-box; }
+
+/* grade: marca + 3 colunas (mesma largura do resto do site: 1320px) */
+.mursa-footer .mursa-footer__wrap {
+  width: 100%; max-width: 1320px; margin-inline: auto;
+  padding: 2.5rem var(--mf-pad, clamp(20px, 4.5vw, 64px)) 0;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; position: relative;
+}
+.mursa-footer .mursa-footer__wrap::before { content: ""; position: absolute; top: 0; left: var(--mf-pad, clamp(20px, 4.5vw, 64px)); right: var(--mf-pad, clamp(20px, 4.5vw, 64px)); border-top: 1px solid var(--mf-line, rgba(255, 255, 255, .09)); }
+
+/* marca */
+.mursa-footer .mursa-footer__brand { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+.mursa-footer .mursa-footer__logo { display: inline-flex; flex-shrink: 0; border-radius: 6px; text-decoration: none; color: inherit; }
+.mursa-footer .mursa-footer__logo img { display: block; height: 64px; width: auto; max-width: none; transition: transform .4s, filter .4s; }
+.mursa-footer .mursa-footer__logo:hover img { transform: translateY(-2px); filter: drop-shadow(0 0 16px rgba(255, 210, 162, .35)); }
+.mursa-footer .mursa-footer__logo:focus-visible { outline: 2px solid var(--mf-gold, #ffd2a2); outline-offset: 6px; }
+.mursa-footer .mursa-footer__tag { margin: 0; max-width: 28ch; font-family: inherit; font-size: .9rem; font-weight: 400; line-height: 1.5; color: var(--mf-text, #a3a9ac); }
+
+/* redes sociais: botões redondos só com ícone */
+.mursa-footer .mursa-social { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.mursa-footer .mursa-social li { margin: 0; padding: 0; }
+.mursa-footer .mursa-social a,
+.mursa-footer .mursa-social a:visited {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--mf-ring, rgba(255, 255, 255, .14)); background: transparent;
+  color: var(--mf-text, #a3a9ac); text-decoration: none;
+  transition: color .3s, border-color .3s, background-color .3s, transform .3s, box-shadow .3s;
+}
+.mursa-footer .mursa-social a:hover,
+.mursa-footer .mursa-social a:focus,
+.mursa-footer .mursa-social a:focus-visible {
+  color: var(--mf-gold, #ffd2a2); border-color: rgba(255, 210, 162, .55); background: rgba(255, 210, 162, .06);
+  transform: translateY(-2px); box-shadow: 0 6px 20px -6px rgba(255, 210, 162, .35); text-decoration: none;
+}
+.mursa-footer .mursa-social a:focus-visible { outline: 2px solid var(--mf-gold, #ffd2a2); outline-offset: 3px; }
+/* ícones desenhados pelo CSS (máscara): o link tem só texto, o que o Bootstrap Studio aceita sem desmontar o botão */
+.mursa-footer .mursa-social a { position: relative; }
+.mursa-footer .mursa-social a::before { content: ""; display: block; width: 18px; height: 18px; flex-shrink: 0; background-color: currentColor; -webkit-mask-position: center; mask-position: center; -webkit-mask-size: 18px 18px; mask-size: 18px 18px; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.mursa-footer .mursa-social__a--ig::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3.2' y='3.2' width='17.6' height='17.6' rx='5' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3Ccircle cx='12' cy='12' r='4.1' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3Ccircle cx='17.3' cy='6.7' r='1.15' fill='%23000'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3.2' y='3.2' width='17.6' height='17.6' rx='5' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3Ccircle cx='12' cy='12' r='4.1' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3Ccircle cx='17.3' cy='6.7' r='1.15' fill='%23000'/%3E%3C/svg%3E"); }
+.mursa-footer .mursa-social__a--yt::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2.4' y='5.2' width='19.2' height='13.6' rx='4' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3Cpath d='M10.2 9.3v5.4l4.6-2.7z' fill='%23000'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2.4' y='5.2' width='19.2' height='13.6' rx='4' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3Cpath d='M10.2 9.3v5.4l4.6-2.7z' fill='%23000'/%3E%3C/svg%3E"); }
+.mursa-footer .mursa-social__a--tt::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14.2 3.2v11.1a3.9 3.9 0 1 1-3.9-3.9' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14.2 3.2c.4 2.7 2.3 4.5 5 4.7' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14.2 3.2v11.1a3.9 3.9 0 1 1-3.9-3.9' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14.2 3.2c.4 2.7 2.3 4.5 5 4.7' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.mursa-footer .mursa-social__a--x::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.2 4h4.3l11.3 16h-4.3z' fill='none' stroke='%23000' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M19.4 4l-6.2 7M10.8 13.1 4.6 20' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.2 4h4.3l11.3 16h-4.3z' fill='none' stroke='%23000' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M19.4 4l-6.2 7M10.8 13.1 4.6 20' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.mursa-footer .mursa-social__txt { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* colunas de links */
+.mursa-footer .mursa-footer__h { margin: 0 0 .85rem; font-family: inherit; font-size: .72rem; font-weight: 600; line-height: 1; letter-spacing: .16em; text-transform: uppercase; color: var(--mf-gold, #ffd2a2); }
+.mursa-footer .mursa-footer__col ul { display: flex; flex-direction: column; gap: .15rem; margin: 0; padding: 0; list-style: none; }
+.mursa-footer .mursa-footer__col li { margin: 0; padding: 0; }
+.mursa-footer .mursa-footer__col a,
+.mursa-footer .mursa-footer__col a:visited {
+  display: inline-flex; align-items: center; min-height: 34px;
+  font-family: inherit; font-size: .9rem; font-weight: 400; line-height: 1.3;
+  color: var(--mf-text, #a3a9ac); text-decoration: none; transition: color .3s;
+  overflow-wrap: anywhere;
+}
+.mursa-footer .mursa-footer__col a:hover,
+.mursa-footer .mursa-footer__col a:focus,
+.mursa-footer .mursa-footer__col a:focus-visible,
+.mursa-footer .mursa-footer__col a[aria-current="page"] { color: var(--mf-gold, #ffd2a2); text-decoration: none; }
+.mursa-footer .mursa-footer__col a:focus-visible { outline: 2px solid var(--mf-gold, #ffd2a2); outline-offset: 3px; border-radius: 4px; }
+
+/* linha de direitos */
+.mursa-footer .mursa-footer__bottom {
+  width: 100%; max-width: 1320px; margin: 2rem auto 0; padding: 1.25rem var(--mf-pad, clamp(20px, 4.5vw, 64px)) 0; position: relative;
+}
+.mursa-footer .mursa-footer__bottom::before { content: ""; position: absolute; top: 0; left: var(--mf-pad, clamp(20px, 4.5vw, 64px)); right: var(--mf-pad, clamp(20px, 4.5vw, 64px)); border-top: 1px solid var(--mf-line, rgba(255, 255, 255, .09)); }
+.mursa-footer .mursa-footer__copy {
+  margin: 0; font-family: inherit; font-size: .9rem; line-height: 1.4; letter-spacing: -.005em;
+  font-weight: 400; color: var(--mf-text, #a3a9ac);
+}
+.mursa-footer .mursa-footer__copy strong { font-weight: 600; color: var(--mf-gold, #ffd2a2); }
+
+/* tablet: marca em cima, 3 colunas embaixo */
+@media (min-width: 640px) {
+  .mursa-footer .mursa-footer__wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+  .mursa-footer .mursa-footer__brand { grid-column: 1 / -1; }
+}
+/* computador: tudo na mesma linha */
+@media (min-width: 992px) {
+  .mursa-footer .mursa-footer__wrap { grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  .mursa-footer .mursa-footer__brand { grid-column: auto; }
+}
+/* celular: links com área de toque maior */
+@media (max-width: 639px) {
+  .mursa-footer .mursa-footer__col a { min-height: 40px; }
+}
+
+/* quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .mursa-footer .mursa-social a, .mursa-footer .mursa-footer__logo img, .mursa-footer .mursa-footer__col a { transition: none; }
+}
+
+/* cores explícitas para links já visitados (Bootstrap e navegador não mudam a cor) */
+.mursa-footer .mursa-social a:visited:not(:hover):not(:focus),
+.mursa-footer .mursa-footer__col a:visited:not(:hover):not(:focus):not([aria-current="page"]) { color: var(--mf-text, #a3a9ac); }
+.mursa-footer .mursa-footer__logo:visited, .mursa-footer .mursa-footer__logo:hover, .mursa-footer .mursa-footer__logo:focus { color: inherit; text-decoration: none; }

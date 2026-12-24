@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucrando com IA | 50 formas de ganhar dinheiro com o ChatGPT</title>
+<meta name="description" content="Ebook com 50 formas de usar o ChatGPT para ganhar dinheiro na internet, sem aparecer e sem experiência. Cada forma com passo a passo, prompt pronto e dica de ouro. Inclui 5 bônus.">
+<meta name="theme-color" content="#120C2E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lucrando com IA: 50 formas de ganhar dinheiro com o ChatGPT">
+<meta property="og:description" content="Sem aparecer e sem experiência. Passo a passo, prompt pronto e 5 bônus.">
+<meta property="og:image" content="/ebook/08/assets/img/og-lucrando-com-ia.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap">
+<link rel="stylesheet" href="/ebook/08/assets/css/style.css">
+<link rel="stylesheet" href="/ebook/08/assets/css/mursa-footer.css">
+</head>
+<body>
+
+<svg class="lp-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="currentColor" d="M9.6 17.2 4.8 12.4l1.7-1.7 3.1 3.1 7.9-7.9 1.7 1.7z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="m6.4 19-1.4-1.4 5.6-5.6L5 6.4 6.4 5l5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M11 21 12 14H7.5L13 3l-1 7h4.5z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path fill="currentColor" d="M6 22a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2h1V6a5 5 0 0 1 10 0v2h1a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2zm3-14h6V6a3 3 0 0 0-6 0z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path fill="currentColor" d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2zm0-2h9V4H9zm-4 6a2 2 0 0 1-2-2V6h2v14h11v2z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path fill="currentColor" d="M11 20V7.8l-5.6 5.6L4 12l8-8 8 8-1.4 1.4L13 7.8V20z"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path fill="currentColor" d="M4 22V12H2V7h5.2A3 3 0 0 1 12 3.5 3 3 0 0 1 16.8 7H22v5h-2v10zM14 5a1 1 0 0 0 0 2h1a1 1 0 0 0-1-2m-4 0a1 1 0 0 0-1 2h1a1 1 0 0 0 0-2M4 9v1h7V9zm9 0v1h7V9zM6 12v8h5v-8zm7 0v8h5v-8z"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><path fill="currentColor" d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20m0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16m-4.5-3.5 2-7 7-2-2 7zm4.5-3.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></symbol>
+  <symbol id="i-steps" viewBox="0 0 24 24"><path fill="currentColor" d="M3 21v-2h4v-4h4v-4h4V7h4V3h2v6h-4v4h-4v4h-4v4z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path fill="currentColor" d="M6 22a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3h14v15H6a1 1 0 0 0 0 2h14v3zm1-8h2V4H7z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path fill="currentColor" d="M2.6 4 1.2 5.4l3.4 3.4A11.3 11.3 0 0 0 1 12c1.7 4 5.7 7 11 7 1.9 0 3.6-.4 5.1-1.1l3.5 3.5 1.4-1.4zM12 16a4 4 0 0 1-3.8-5.2l5 5c-.4.1-.8.2-1.2.2m9.3-2.5A11.4 11.4 0 0 0 23 12c-1.7-4-5.7-7-11-7-1.3 0-2.6.2-3.7.6l2 2A4 4 0 0 1 16 12c0 .5-.1 1-.3 1.5z"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path fill="currentColor" d="m12 15.4-6-6L7.4 8l4.6 4.6L16.6 8 18 9.4z"/></symbol>
+</svg>
+
+<header class="lp-head" id="topo">
+  <div class="lp-wrap lp-head-in">
+    <a class="lp-brand" href="#topo" aria-label="Lucrando com IA, voltar ao início">
+      <span class="lp-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>Lucrando com IA</span>
+    </a>
+    <a class="lp-cta lp-cta-sm lp-buy" href="https://pay.kiwify.com.br/JygjXMN">Quero o ebook</a>
+  </div>
+  <div class="lp-progress" aria-hidden="true"><span class="lp-progress-bar"></span></div>
+</header>
+
+<main id="conteudo">
+
+<!-- ===================== HERO ===================== -->
+<section class="lp-hero lp-night lp-grain lp-scene" id="inicio" aria-labelledby="hero-t">
+  <div class="lp-aurora" aria-hidden="true"><i class="lp-blob lp-blob-1"></i><i class="lp-blob lp-blob-2"></i><i class="lp-blob lp-blob-3"></i><i class="lp-blob lp-blob-4"></i></div>
+  <div class="lp-gridlines" aria-hidden="true"></div>
+  <div class="lp-wrap lp-hero-grid">
+    <div class="lp-hero-copy">
+      <p class="lp-pill lp-enter" style="--d:0ms"><svg aria-hidden="true"><use href="#i-book"/></svg>Ebook digital em PDF + 5 bônus</p>
+      <h1 id="hero-t" class="lp-h1 lp-enter" style="--d:80ms">Aprenda 50 formas de ganhar dinheiro com o ChatGPT</h1>
+      <p class="lp-lead lp-enter" style="--d:160ms">Sem aparecer e sem experiência. Cada forma vem com passo a passo, um prompt pronto para copiar e uma dica de ouro.</p>
+      <div class="lp-actions lp-enter" style="--d:240ms">
+        <a class="lp-cta lp-buy" href="https://pay.kiwify.com.br/JygjXMN">Quero meu ebook agora</a>
+        <a class="lp-link-light" href="#como-funciona">Ver como funciona</a>
+      </div>
+      <ul class="lp-micro lp-enter" style="--d:320ms">
+        <li><svg aria-hidden="true"><use href="#i-bolt"/></svg>Acesso imediato</li>
+        <li><svg aria-hidden="true"><use href="#i-lock"/></svg>Compra segura</li>
+        <li><svg aria-hidden="true"><use href="#i-shield"/></svg>7 dias de garantia</li>
+      </ul>
+    </div>
+
+    <div class="lp-hero-art lp-enter" style="--d:200ms" aria-hidden="true">
+      <div class="lp-glow"></div>
+      <div class="lp-orbit"></div>
+      <div class="lp-book">
+        <div class="lp-book-body">
+          <div class="lp-book-cover">
+            <span class="lp-book-tag">Edição completa</span>
+            <span class="lp-book-title">LUCRANDO<br>COM IA</span>
+            <span class="lp-book-sub">50 formas de usar o ChatGPT para ganhar dinheiro na internet</span>
+            <span class="lp-book-stripes"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="lp-book-foot">+ 5 bônus exclusivos</span>
+          </div>
+          <div class="lp-book-pages"></div>
+        </div>
+      </div>
+      <span class="lp-chip lp-chip-1" data-cap="2"><i></i><b>50</b> formas de renda</span>
+      <span class="lp-chip lp-chip-2" data-cap="3"><i></i><b>50</b> prompts prontos</span>
+      <span class="lp-chip lp-chip-3" data-cap="6"><i></i><b>5</b> bônus</span>
+      <span class="lp-chip lp-chip-4" data-cap="4"><i></i>Sem aparecer</span>
+    </div>
+  </div>
+
+  <div class="lp-marquee" aria-hidden="true">
+    <p class="lp-marquee-label">Algumas das 50 formas que você vai aprender</p>
+    <div class="lp-marquee-row"><div class="lp-marquee-track" data-row="1"></div></div>
+    <div class="lp-marquee-row"><div class="lp-marquee-track lp-marquee-rev" data-row="2"></div></div>
+  </div>
+  <svg class="lp-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C180 20 360 90 600 62S1000 0 1200 30s200 40 240 28V90H0Z"/></svg>
+</section>
+
+<!-- ===================== COMO FUNCIONA ===================== -->
+<section class="lp-sec lp-dots" id="como-funciona" aria-labelledby="como-t">
+  <div class="lp-wrap">
+    <div class="lp-sec-head lp-center lp-reveal">
+      <h2 id="como-t" class="lp-h2">Simples assim: escolha, copie e faça</h2>
+      <p class="lp-sub">O ebook leva você pela mão, do primeiro passo até a primeira entrega.</p>
+    </div>
+    <ol class="lp-steps lp-reveal">
+      <li data-cap="2">
+        <span class="lp-step-icon"><svg aria-hidden="true"><use href="#i-compass"/></svg><b>1</b></span>
+        <h3 class="lp-h4">Escolha uma forma</h3>
+        <p>São 50 opções em 6 áreas. Cada uma mostra o que é, quem paga e o nível de dificuldade.</p>
+      </li>
+      <li data-cap="3">
+        <span class="lp-step-icon"><svg aria-hidden="true"><use href="#i-copy"/></svg><b>2</b></span>
+        <h3 class="lp-h4">Copie o prompt pronto</h3>
+        <p>Cole no ChatGPT, troque o que está entre colchetes pelo seu caso e veja o resultado.</p>
+      </li>
+      <li data-cap="6">
+        <span class="lp-step-icon"><svg aria-hidden="true"><use href="#i-steps"/></svg><b>3</b></span>
+        <h3 class="lp-h4">Siga o passo a passo</h3>
+        <p>Cada forma tem 4 passos e uma dica de ouro, e o Plano de 30 Dias organiza o seu começo.</p>
+      </li>
+    </ol>
+  </div>
+  <svg class="lp-wave lp-wave-to-soft" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46c220 36 470-28 730-6s500 34 710 4V90H0Z"/></svg>
+</section>
+
+<!-- ===================== O QUE TEM DENTRO ===================== -->
+<section class="lp-sec lp-soft lp-texture-soft" id="conteudo-completo" aria-labelledby="conteudo-t">
+  <div class="lp-blob-static lp-blob-a" aria-hidden="true"></div>
+  <div class="lp-blob-static lp-blob-b" aria-hidden="true"></div>
+  <div class="lp-wrap lp-rel">
+    <div class="lp-sec-head lp-center lp-reveal">
+      <h2 id="conteudo-t" class="lp-h2">O que tem dentro do ebook</h2>
+      <p class="lp-sub">Tudo em ordem, na sequência em que você vai usar. Toque em um capítulo para ver o que ele traz.</p>
+    </div>
+    <ul class="lp-facts lp-reveal">
+      <li data-cap="1"><strong data-count="53">53</strong><span>páginas</span></li>
+      <li data-cap="2"><strong data-count="8">8</strong><span>capítulos</span></li>
+      <li data-cap="3"><strong data-count="50">50</strong><span>formas de renda</span></li>
+      <li data-cap="4"><strong data-count="50">50</strong><span>prompts prontos</span></li>
+      <li data-cap="6"><strong data-count="5">5</strong><span>bônus</span></li>
+    </ul>
+
+    <div class="lp-chapters">
+      <details class="lp-chap lp-reveal" data-cap="1">
+        <summary><span class="lp-chap-n">1</span><span class="lp-chap-txt"><b>A base: prepare tudo em 1 dia</b><small>Configuração, Método C.R.I.A.R. e os 3 caminhos</small></span><svg class="lp-chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <ul class="lp-chap-topics">
+          <li>Configurar o ChatGPT e montar o kit de ferramentas gratuitas</li>
+          <li>Criar sua vitrine e um portfólio com 3 amostras</li>
+          <li>Método C.R.I.A.R. para pedir como profissional</li>
+          <li>Os 3 caminhos: serviços, produtos digitais e audiência</li>
+          <li>Onde encontrar clientes e as 5 regras de ouro</li>
+        </ul>
+      </details>
+      <details class="lp-chap lp-reveal" data-cap="2">
+        <summary><span class="lp-chap-n">2</span><span class="lp-chap-txt"><b>Escrita e textos</b><small>Formas 1 a 8</small></span><svg class="lp-chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <ol class="lp-forms">
+          <li data-n="1" data-lv="1"><b>Redator de artigos para blogs (SEO)</b><span>Artigos otimizados para o Google para sites e blogs de empresas.</span></li>
+          <li data-n="2" data-lv="2"><b>Copywriter de anúncios e páginas de vendas</b><span>Textos persuasivos que fazem as pessoas comprarem.</span></li>
+          <li data-n="3" data-lv="1"><b>Descrições de produtos para e-commerce</b><span>Títulos e descrições que vendem em lojas virtuais e marketplaces.</span></li>
+          <li data-n="4" data-lv="1"><b>Revisão e reescrita de textos</b><span>Corrigir e melhorar sites, posts, apresentações e documentos.</span></li>
+          <li data-n="5" data-lv="2"><b>Ghostwriter para LinkedIn</b><span>Posts que profissionais publicam com o nome deles.</span></li>
+          <li data-n="6" data-lv="2"><b>E-mail marketing e newsletters</b><span>Sequências de e-mails que criam relacionamento e vendem.</span></li>
+          <li data-n="7" data-lv="1"><b>Currículos e perfis profissionais</b><span>Currículos, cartas e perfis que chamam a atenção de recrutadores.</span></li>
+          <li data-n="8" data-lv="2"><b>Tradução e adaptação de conteúdo</b><span>Textos e legendas entre idiomas, com revisão humana.</span></li>
+        </ol>
+      </details>
+      <details class="lp-chap lp-reveal" data-cap="3">
+        <summary><span class="lp-chap-n">3</span><span class="lp-chap-txt"><b>Redes sociais e marketing</b><small>Formas 9 a 16</small></span><svg class="lp-chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <ol class="lp-forms">
+          <li data-n="9" data-lv="1"><b>Social media para pequenos negócios</b><span>O conteúdo mensal das redes sociais de uma empresa.</span></li>
+          <li data-n="10" data-lv="1"><b>Conteúdo para status e listas de WhatsApp</b><span>Ideias diárias de status e mensagens para quem vende pelo WhatsApp.</span></li>
+          <li data-n="11" data-lv="1"><b>Roteiros para Reels e TikTok</b><span>Roteiros curtos para criadores e empresas gravarem.</span></li>
+          <li data-n="12" data-lv="1"><b>Otimização de perfis e bios</b><span>Perfis de Instagram, TikTok, Google e WhatsApp Business que vendem.</span></li>
+          <li data-n="13" data-lv="2"><b>Scripts de atendimento e vendas</b><span>Roteiros de mensagens para atendimento, vendas e pós-venda.</span></li>
+          <li data-n="14" data-lv="1"><b>Campanhas para datas comemorativas</b><span>Kits para Dia das Mães, Black Friday, Natal e outras datas.</span></li>
+          <li data-n="15" data-lv="2"><b>Pesquisa de mercado e análise de concorrentes</b><span>Relatórios de público, concorrência, preços e oportunidades.</span></li>
+          <li data-n="16" data-lv="3"><b>Planejamento de lançamentos</b><span>Cronograma, conteúdos e mensagens para lançar produtos e cursos.</span></li>
+        </ol>
+      </details>
+      <details class="lp-chap lp-reveal" data-cap="4">
+        <summary><span class="lp-chap-n">4</span><span class="lp-chap-txt"><b>Produtos digitais</b><small>Formas 17 a 25</small></span><svg class="lp-chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <ol class="lp-forms">
+          <li data-n="17" data-lv="1"><b>Ebooks e guias práticos</b><span>Guias que resolvem um problema específico, como este.</span></li>
+          <li data-n="18" data-lv="1"><b>Planners e checklists imprimíveis</b><span>Agendas, controles e checklists para imprimir ou usar no tablet.</span></li>
+          <li data-n="19" data-lv="1"><b>Templates editáveis para Canva</b><span>Modelos de posts, stories, cardápios e convites prontos para editar.</span></li>
+          <li data-n="20" data-lv="1"><b>Pacotes de prompts prontos</b><span>Coleções de prompts testados para um público específico.</span></li>
+          <li data-n="21" data-lv="2"><b>Minicursos sem aparecer</b><span>Cursos curtos com slides, tela gravada e narração.</span></li>
+          <li data-n="22" data-lv="2"><b>Planilhas inteligentes</b><span>Planilhas prontas com fórmulas para controle e precificação.</span></li>
+          <li data-n="23" data-lv="2"><b>Livros de colorir e atividades</b><span>Livros de colorir e passatempos em PDF ou impressos sob demanda.</span></li>
+          <li data-n="24" data-lv="1"><b>Coleções de receitas</b><span>Ebooks de receitas temáticas: marmitas, lanches, doces para vender.</span></li>
+          <li data-n="25" data-lv="1"><b>Guias e roteiros de viagem</b><span>Guias de destinos ou roteiros personalizados para viajantes.</span></li>
+        </ol>
+      </details>
+      <details class="lp-chap lp-reveal" data-cap="5">
+        <summary><span class="lp-chap-n">5</span><span class="lp-chap-txt"><b>Conteúdo sem aparecer</b><small>Formas 26 a 33</small></span><svg class="lp-chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <ol class="lp-forms">
+          <li data-n="26" data-lv="2"><b>Canal dark no YouTube</b><span>Vídeos narrados com imagens e animações, sem mostrar o rosto.</span></li>
+          <li data-n="27" data-lv="1"><b>Perfil de curiosidades em vídeos curtos</b><span>Fatos e curiosidades narrados para TikTok, Reels e Shorts.</span></li>
+          <li data-n="28" data-lv="1"><b>Página de frases e reflexões</b><span>Frases originais e reflexões em carrossel ou vídeo.</span></li>
+          <li data-n="29" data-lv="2"><b>Blog de nicho monetizado</b><span>Artigos úteis que geram renda com anúncios e afiliados.</span></li>
+          <li data-n="30" data-lv="2"><b>Newsletter de nicho</b><span>Uma newsletter semanal sobre um tema específico.</span></li>
+          <li data-n="31" data-lv="1"><b>Histórias narradas</b><span>Histórias infantis, contos e reflexões em áudio.</span></li>
+          <li data-n="32" data-lv="1"><b>Pinterest para tráfego e afiliados</b><span>Pins que levam pessoas aos seus links, produtos ou blog.</span></li>
+          <li data-n="33" data-lv="1"><b>Conteúdo "só com as mãos"</b><span>Vídeos que mostram só mãos, tela ou objetos.</span></li>
+        </ol>
+      </details>
+      <details class="lp-chap lp-reveal" data-cap="6">
+        <summary><span class="lp-chap-n">6</span><span class="lp-chap-txt"><b>Afiliados e vendas</b><small>Formas 34 a 40</small></span><svg class="lp-chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <ol class="lp-forms">
+          <li data-n="34" data-lv="1"><b>Afiliado de produtos digitais</b><span>Divulgar cursos e ebooks de outros produtores e ganhar comissão.</span></li>
+          <li data-n="35" data-lv="1"><b>Comparativos de produtos físicos</b><span>Análises com especificações e avaliações reais, com link de afiliado.</span></li>
+          <li data-n="36" data-lv="1"><b>Perfil de achadinhos</b><span>Produtos úteis e baratos de marketplaces, com link de afiliado.</span></li>
+          <li data-n="37" data-lv="1"><b>Canal de promoções no WhatsApp ou Telegram</b><span>Ofertas diárias com links de afiliado.</span></li>
+          <li data-n="38" data-lv="2"><b>Sequências de e-mail para afiliados</b><span>Capturar e-mails com um material gratuito e recomendar produtos.</span></li>
+          <li data-n="39" data-lv="2"><b>Páginas de captura</b><span>Páginas simples que aquecem o público antes da oferta.</span></li>
+          <li data-n="40" data-lv="2"><b>Produtos com direito de revenda (PLR)</b><span>Conteúdos com licença de revenda, traduzidos e personalizados.</span></li>
+        </ol>
+      </details>
+      <details class="lp-chap lp-reveal" data-cap="7">
+        <summary><span class="lp-chap-n">7</span><span class="lp-chap-txt"><b>Serviços de alto valor</b><small>Formas 41 a 50</small></span><svg class="lp-chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <ol class="lp-forms">
+          <li data-n="41" data-lv="3"><b>GPTs e assistentes personalizados</b><span>Assistentes de IA com as informações de uma empresa.</span></li>
+          <li data-n="42" data-lv="3"><b>Automações para pequenos negócios</b><span>Ferramentas conectadas para tarefas repetitivas acontecerem sozinhas.</span></li>
+          <li data-n="43" data-lv="2"><b>Sites e landing pages com IA</b><span>Sites simples, cardápios digitais e páginas de vendas.</span></li>
+          <li data-n="44" data-lv="1"><b>Assistente virtual remoto</b><span>E-mails, agenda, planilhas e pesquisas para empreendedores.</span></li>
+          <li data-n="45" data-lv="1"><b>Materiais didáticos para professores e escolas</b><span>Apostilas, exercícios, planos de aula e atividades.</span></li>
+          <li data-n="46" data-lv="1"><b>Transcrição, resumos e atas</b><span>Áudios e vídeos transformados em resumos e conteúdos.</span></li>
+          <li data-n="47" data-lv="2"><b>Organização de dados e relatórios</b><span>Dados bagunçados viram planilhas e relatórios claros.</span></li>
+          <li data-n="48" data-lv="1"><b>Nomes, slogans e identidade verbal</b><span>Nomes, slogans, manifesto e tom de voz para marcas novas.</span></li>
+          <li data-n="49" data-lv="2"><b>Imagens com IA e estampas</b><span>Ilustrações, mockups e estampas para camisetas e canecas.</span></li>
+          <li data-n="50" data-lv="3"><b>Consultor de IA para pequenos negócios</b><span>Ensinar e implementar IA na rotina de empresas.</span></li>
+        </ol>
+      </details>
+      <details class="lp-chap lp-reveal" data-cap="8">
+        <summary><span class="lp-chap-n">8</span><span class="lp-chap-txt"><b>Os 7 erros e como crescer</b><small>O que evitar e como escalar</small></span><svg class="lp-chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <ul class="lp-chap-topics">
+          <li>Os 7 erros que travam iniciantes e como evitar cada um</li>
+          <li>Como padronizar entregas, reajustar preços e criar recorrência</li>
+          <li>Como transformar serviço em produto e formalizar o negócio</li>
+        </ul>
+      </details>
+    </div>
+    <p class="lp-legend lp-reveal"><span>Nível de cada forma:</span><span class="lp-lv lp-lv1">Iniciante</span><span class="lp-lv lp-lv2">Intermediário</span><span class="lp-lv lp-lv3">Avançado</span></p>
+  </div>
+  <svg class="lp-wave lp-wave-to-white" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c240 40 420-30 720 0s520 40 720 10V90H0Z"/></svg>
+</section>
+
+<!-- ===================== UMA FORMA POR DENTRO ===================== -->
+<section class="lp-sec lp-dots" id="por-dentro" aria-labelledby="dentro-t">
+  <div class="lp-wrap lp-inside">
+    <div class="lp-inside-copy lp-reveal">
+      <h2 id="dentro-t" class="lp-h2">Veja como é uma forma por dentro</h2>
+      <p class="lp-sub">Esta é a Forma 01, igualzinha ao ebook. As outras 49 seguem o mesmo modelo. Copie o prompt e teste agora mesmo no ChatGPT.</p>
+      <ul class="lp-anatomy">
+        <li data-cap="1"><span class="lp-dot"></span><span><b>O que é e quem paga</b>, em linguagem simples</span></li>
+        <li data-cap="7"><span class="lp-dot"></span><span><b>Ganho de referência</b> e nível de dificuldade</span></li>
+        <li data-cap="2"><span class="lp-dot"></span><span><b>Passo a passo</b> em 4 etapas</span></li>
+        <li data-cap="3"><span class="lp-dot"></span><span><b>Prompt pronto</b> para copiar e colar</span></li>
+        <li data-cap="4"><span class="lp-dot"></span><span><b>Dica de ouro</b> para sair na frente</span></li>
+      </ul>
+    </div>
+    <article class="lp-sheet lp-reveal" style="--d:120ms" aria-label="Exemplo real do ebook: Forma 01">
+      <p class="lp-sheet-chap">Capítulo 2 · Escrita e textos</p>
+      <h3 class="lp-sheet-title"><span class="lp-sheet-n">01</span>Redator de artigos para blogs (SEO)</h3>
+      <p><b>O que é:</b> escrever artigos otimizados para o Google para sites e blogs de empresas.</p>
+      <p><b>Quem paga:</b> agências de marketing, lojas virtuais, clínicas, escritórios e blogs de nicho.</p>
+      <p class="lp-sheet-band"><span>R$ 30 a R$ 150 por artigo <small>(referência para iniciante)</small></span><span class="lp-lv lp-lv1">Iniciante</span></p>
+      <ol class="lp-sheet-steps">
+        <li>Escolha 1 ou 2 nichos (ex.: pets, finanças, decoração).</li>
+        <li>Use a IA para criar a estrutura (subtítulos H2 e H3) e desenvolva cada parte.</li>
+        <li>Revise, acrescente exemplos reais e confira as informações.</li>
+        <li>Ofereça em Workana, 99Freelas e diretamente para agências.</li>
+      </ol>
+      <div class="lp-sheet-prompt">
+        <span class="lp-prompt-label">Prompt pronto</span>
+        <p id="prompt-01">Aja como redator SEO experiente. Crie um artigo de 1.200 palavras sobre [TEMA] para o público [PÚBLICO], com a palavra-chave principal [PALAVRA-CHAVE]. Inclua título chamativo, introdução com gancho, subtítulos H2 e H3, lista de dicas, perguntas frequentes e conclusão com chamada para ação. Linguagem simples, em português do Brasil.</p>
+        <button type="button" class="lp-copy" data-copy="prompt-01"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copiar prompt</span></button>
+      </div>
+      <p class="lp-sheet-tip"><b>Dica de ouro:</b> peça "liste 20 dúvidas reais que as pessoas têm sobre [tema]" e transforme cada uma em um artigo. Você nunca mais ficará sem pauta.</p>
+    </article>
+  </div>
+  <svg class="lp-wave lp-wave-to-soft" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c260 44 500-30 760 0s460 36 680 6V90H0Z"/></svg>
+</section>
+
+<!-- ===================== ANTES X DEPOIS ===================== -->
+<section class="lp-sec lp-soft lp-texture-soft" id="diferenca" aria-labelledby="dif-t">
+  <div class="lp-wrap">
+    <div class="lp-sec-head lp-center lp-reveal">
+      <h2 id="dif-t" class="lp-h2">A diferença entre tentar e saber o que fazer</h2>
+      <p class="lp-sub">A IA é a mesma para todo mundo. O que muda é saber o que pedir e para quem vender.</p>
+    </div>
+    <div class="lp-vs">
+      <div class="lp-vs-card lp-vs-before lp-reveal">
+        <h3 class="lp-h3">Sem um mapa</h3>
+        <ul class="lp-list lp-list-x">
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg>Abre o ChatGPT e não sabe o que pedir</li>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg>Recebe respostas genéricas que ninguém compraria</li>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg>Acha que precisa gravar vídeos e aparecer</li>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg>Pula de ideia em ideia e desiste no meio</li>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg>Não sabe quanto cobrar</li>
+        </ul>
+        <div class="lp-prompt lp-prompt-weak"><span class="lp-prompt-label">Pedido fraco</span><p>"Faça um post sobre bolo."</p></div>
+      </div>
+      <span class="lp-vs-badge" aria-hidden="true">VS</span>
+      <div class="lp-vs-card lp-vs-after lp-reveal" style="--d:120ms">
+        <h3 class="lp-h3">Com o Lucrando com IA</h3>
+        <ul class="lp-list lp-list-ok">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Pede como profissional com o Método C.R.I.A.R.</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Tem um prompt pronto para cada uma das 50 formas</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Escolhe formas 100% de bastidores</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Segue um plano de 30 dias, uma tarefa por dia</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Cobra com base na tabela de preços do bônus</li>
+        </ul>
+        <div class="lp-prompt"><span class="lp-prompt-label">Pedido com o Método C.R.I.A.R.</span><p>"Aja como social media especialista em confeitarias. Crie 3 legendas para Instagram para uma confeitaria artesanal de Curitiba que vende bolos de pote a R$ 14, com entrega no mesmo dia. Cada legenda com até 80 palavras, gancho forte na primeira linha, tom divertido e chamada para pedir pelo WhatsApp."</p></div>
+      </div>
+    </div>
+    <div class="lp-center lp-mid-cta lp-reveal"><a class="lp-cta lp-buy" href="https://pay.kiwify.com.br/JygjXMN">Quero o mapa completo</a></div>
+  </div>
+  <svg class="lp-wave lp-wave-to-night" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50c200-40 460 30 720 10s520-50 720-20V90H0Z"/></svg>
+</section>
+
+<!-- ===================== BÔNUS ===================== -->
+<section class="lp-sec lp-night lp-grain lp-scene" id="bonus" aria-labelledby="bonus-t">
+  <div class="lp-aurora lp-aurora-soft" aria-hidden="true"><i class="lp-blob lp-blob-2"></i><i class="lp-blob lp-blob-3"></i></div>
+  <div class="lp-wrap lp-rel">
+    <div class="lp-sec-head lp-center lp-reveal">
+      <h2 id="bonus-t" class="lp-h2">E você ainda leva 5 bônus</h2>
+      <p class="lp-sub">Eles estão nas páginas finais do ebook e vêm junto, sem custo extra.</p>
+    </div>
+    <div class="lp-bonuses">
+      <article class="lp-bonus lp-reveal" data-cap="1">
+        <span class="lp-bonus-tag"><svg aria-hidden="true"><use href="#i-gift"/></svg>Bônus 1</span>
+        <h3 class="lp-h4">Plano de 30 Dias: do zero ao primeiro Pix</h3>
+        <p>Quatro semanas com uma tarefa por dia: fundação, prospecção, primeiros clientes e crescimento.</p>
+      </article>
+      <article class="lp-bonus lp-reveal" style="--d:80ms" data-cap="2">
+        <span class="lp-bonus-tag"><svg aria-hidden="true"><use href="#i-gift"/></svg>Bônus 2</span>
+        <h3 class="lp-h4">30 Prompts Coringa</h3>
+        <p>Para encontrar clientes, produzir melhor, vender, criar produtos e organizar o negócio.</p>
+      </article>
+      <article class="lp-bonus lp-reveal" style="--d:160ms" data-cap="3">
+        <span class="lp-bonus-tag"><svg aria-hidden="true"><use href="#i-gift"/></svg>Bônus 3</span>
+        <h3 class="lp-h4">12 Scripts de Prospecção</h3>
+        <p>Mensagens prontas para WhatsApp, Direct, Workana, Fiverr, e-mail e LinkedIn.</p>
+      </article>
+      <article class="lp-bonus lp-reveal" style="--d:240ms" data-cap="6">
+        <span class="lp-bonus-tag"><svg aria-hidden="true"><use href="#i-gift"/></svg>Bônus 4</span>
+        <h3 class="lp-h4">Tabela de Preços para Iniciantes</h3>
+        <p>12 serviços com faixa de preço para quem começa e para quem já tem experiência, mais a calculadora do preço justo.</p>
+      </article>
+      <article class="lp-bonus lp-reveal" style="--d:320ms" data-cap="4">
+        <span class="lp-bonus-tag"><svg aria-hidden="true"><use href="#i-gift"/></svg>Bônus 5</span>
+        <h3 class="lp-h4">Kit de Ferramentas Gratuitas + Checklist</h3>
+        <p>Ferramentas com plano gratuito por categoria e um checklist de 12 passos para o seu negócio com IA.</p>
+      </article>
+    </div>
+  </div>
+  <svg class="lp-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c260 50 520-20 760 10s460 40 680 0V90H0Z"/></svg>
+</section>
+
+<!-- ===================== PARA QUEM É ===================== -->
+<section class="lp-sec lp-dots" id="para-quem" aria-labelledby="quem-t">
+  <div class="lp-wrap">
+    <div class="lp-sec-head lp-center lp-reveal">
+      <h2 id="quem-t" class="lp-h2">Este ebook é para você?</h2>
+      <p class="lp-sub">Sinceridade aqui economiza o seu tempo e o seu dinheiro.</p>
+    </div>
+    <div class="lp-who">
+      <div class="lp-who-col lp-who-yes lp-reveal">
+        <h3 class="lp-h3">É para você que</h3>
+        <ul class="lp-list lp-list-ok">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Quer uma renda extra pela internet sem mostrar o rosto</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Está começando do zero e quer um caminho claro</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Tem pouco tempo e prefere seguir um plano</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Já empreende e quer novas fontes de receita com IA</li>
+        </ul>
+      </div>
+      <div class="lp-who-col lp-who-no lp-reveal" style="--d:120ms">
+        <h3 class="lp-h3">Não é para você que</h3>
+        <ul class="lp-list lp-list-x">
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg>Procura dinheiro garantido sem esforço</li>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg>Não quer revisar nem praticar o que a IA entrega</li>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg>Pretende usar IA para plágio, avaliações falsas ou promessas enganosas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <svg class="lp-wave lp-wave-to-night" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60c220-50 500 20 760-6s470-44 680-14V90H0Z"/></svg>
+</section>
+
+<!-- ===================== OFERTA + GARANTIA ===================== -->
+<section class="lp-offer lp-night lp-grain lp-scene" id="oferta" aria-labelledby="oferta-t">
+  <div class="lp-aurora lp-aurora-soft" aria-hidden="true"><i class="lp-blob lp-blob-1"></i><i class="lp-blob lp-blob-4"></i></div>
+  <div class="lp-wrap lp-rel">
+    <div class="lp-offer-grid">
+      <div class="lp-offer-copy">
+        <h2 id="oferta-t" class="lp-h2 lp-reveal">Tudo o que você recebe</h2>
+        <ul class="lp-stack">
+          <li class="lp-reveal" data-cap="1"><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Ebook Lucrando com IA</b> em PDF, com 53 páginas e 8 capítulos, com acesso para sempre</span></li>
+          <li class="lp-reveal" style="--d:60ms" data-cap="2"><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>50 formas de renda</b> com passo a passo e dica de ouro</span></li>
+          <li class="lp-reveal" style="--d:120ms" data-cap="3"><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>50 prompts prontos</b> e o Método C.R.I.A.R.</span></li>
+          <li class="lp-reveal" style="--d:180ms" data-cap="4"><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Bônus 1:</b> Plano de 30 Dias</span></li>
+          <li class="lp-reveal" style="--d:240ms" data-cap="5"><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Bônus 2:</b> 30 Prompts Coringa</span></li>
+          <li class="lp-reveal" style="--d:300ms" data-cap="6"><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Bônus 3:</b> 12 Scripts de Prospecção</span></li>
+          <li class="lp-reveal" style="--d:360ms" data-cap="7"><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Bônus 4:</b> Tabela de Preços + calculadora</span></li>
+          <li class="lp-reveal" style="--d:420ms" data-cap="8"><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Bônus 5:</b> Kit de Ferramentas + Checklist</span></li>
+        </ul>
+      </div>
+      <div class="lp-buybox lp-reveal" style="--d:150ms">
+        <span class="lp-buybox-ribbon">Acesso imediato</span>
+        <p class="lp-buybox-name">Lucrando com IA + 5 bônus</p>
+        <p class="lp-price-old" data-old-price></p>
+        <p class="lp-price lp-has-price" data-price>R$ 19,90</p>
+        <p class="lp-price-note" data-price-note>Pagamento único, acesso para sempre</p>
+        <a class="lp-cta lp-cta-lg lp-buy" href="https://pay.kiwify.com.br/JygjXMN" id="cta-oferta">Quero meu acesso agora</a>
+        <ul class="lp-micro lp-micro-ink">
+          <li><svg aria-hidden="true"><use href="#i-lock"/></svg>Pagamento seguro pela Kiwify</li>
+          <li><svg aria-hidden="true"><use href="#i-bolt"/></svg>Acesso imediato e para sempre</li>
+        </ul>
+        <div class="lp-guarantee" id="garantia">
+          <svg class="lp-seal" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="57" fill="#FFD43B"/>
+            <circle cx="60" cy="60" r="47" fill="none" stroke="#1B1440" stroke-width="2.5" stroke-dasharray="3 5"/>
+            <text x="60" y="60" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="40" fill="#1B1440">7</text>
+            <text x="60" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="12" fill="#1B1440">DIAS</text>
+          </svg>
+          <p><b>Garantia de 7 dias.</b> Leia, teste e decida com calma. Se achar que não é para você, peça o reembolso dentro do prazo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg class="lp-wave lp-wave-to-soft" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c240-30 480 40 740 20s480-50 700-14V90H0Z"/></svg>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="lp-sec lp-soft lp-texture-soft" id="duvidas" aria-labelledby="faq-t">
+  <div class="lp-wrap lp-faq-wrap">
+    <div class="lp-sec-head lp-reveal">
+      <h2 id="faq-t" class="lp-h2">Perguntas frequentes</h2>
+      <p class="lp-sub">As dúvidas mais comuns antes de começar.</p>
+    </div>
+    <div class="lp-faq lp-reveal">
+      <details class="lp-q"><summary>Preciso pagar pelo ChatGPT?</summary><p>Não para começar. A versão gratuita já é suficiente. Os planos pagos dão mais limite de uso e recursos extras, e o ebook sugere assinar só quando você começar a faturar.</p></details>
+      <details class="lp-q"><summary>Preciso mostrar o rosto ou gravar vídeos?</summary><p>Não. Todas as 50 formas podem ser feitas sem aparecer: entrega por texto, arquivo ou link, narração, só as mãos ou trabalho de bastidores.</p></details>
+      <details class="lp-q"><summary>Nunca trabalhei com internet. Serve para mim?</summary><p>Sim, ele foi escrito para iniciantes. Começa pela preparação em um dia, ensina a pedir com o Método C.R.I.A.R. e marca cada forma como iniciante, intermediária ou avançada.</p></details>
+      <details class="lp-q"><summary>Vou ganhar dinheiro garantido?</summary><p>Não, e desconfie de quem promete isso. O ebook mostra caminhos reais e valores de referência de mercado para iniciantes. O resultado depende da sua dedicação, da sua constância e da qualidade do que você entrega.</p></details>
+      <details class="lp-q"><summary>Quanto tempo preciso por dia?</summary><p>Não há um tempo fixo. O Plano de 30 Dias divide o começo em uma tarefa por dia, e você avança no seu ritmo.</p></details>
+      <details class="lp-q"><summary>Como recebo o ebook?</summary><p>É um ebook digital em PDF. Assim que o pagamento é confirmado pela Kiwify, você recebe o acesso para baixar e ler no celular, no tablet ou no computador. O acesso é seu para sempre.</p></details>
+      <details class="lp-q"><summary>Os prompts funcionam em outras IAs?</summary><p>São instruções em texto, então você pode usá-las em outros assistentes de IA. O ebook é focado no ChatGPT e sugere outros assistentes para comparar respostas.</p></details>
+      <details class="lp-q"><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia a partir da compra. Basta pedir o reembolso dentro do prazo.</p></details>
+      <details class="lp-q"><summary>A compra é segura?</summary><p>Sim. O pagamento é feito no checkout seguro da Kiwify, com as formas de pagamento disponíveis lá, e não nesta página.</p></details>
+    </div>
+  </div>
+  <svg class="lp-wave lp-wave-to-night" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52c260-44 520 26 760 4s460-40 680-10V90H0Z"/></svg>
+</section>
+
+<!-- ===================== CTA FINAL ===================== -->
+<section class="lp-final lp-night lp-grain lp-scene" id="comecar" aria-labelledby="final-t">
+  <div class="lp-aurora" aria-hidden="true"><i class="lp-blob lp-blob-1"></i><i class="lp-blob lp-blob-2"></i><i class="lp-blob lp-blob-3"></i></div>
+  <div class="lp-gridlines" aria-hidden="true"></div>
+  <div class="lp-wrap lp-final-in lp-rel">
+    <div class="lp-final-tiles lp-reveal" aria-hidden="true"><i data-cap="2"></i><i data-cap="3"></i><i data-cap="4"></i><i data-cap="5"></i><i data-cap="6"></i><i data-cap="7"></i></div>
+    <h2 id="final-t" class="lp-h2 lp-reveal">Seu primeiro passo cabe em 24 horas</h2>
+    <p class="lp-sub lp-reveal">Escolha uma forma, copie o prompt e crie sua primeira amostra. O ebook mostra o caminho a partir daí.</p>
+    <a class="lp-cta lp-cta-lg lp-buy lp-reveal" href="https://pay.kiwify.com.br/JygjXMN">Quero meu ebook agora</a>
+    <ul class="lp-micro lp-reveal">
+      <li><svg aria-hidden="true"><use href="#i-bolt"/></svg>Acesso imediato</li>
+      <li><svg aria-hidden="true"><use href="#i-lock"/></svg>Compra segura</li>
+      <li><svg aria-hidden="true"><use href="#i-shield"/></svg>7 dias de garantia</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<div class="lp-foot-zone">
+  <div class="lp-legal">
+    <div class="lp-wrap">
+      <p class="lp-disclaimer">Este ebook tem caráter educacional. Os valores citados são referências de mercado para iniciantes e não garantem resultados, que dependem da sua dedicação e do mercado. ChatGPT é marca registrada da OpenAI. Este produto não tem vínculo com a OpenAI nem com as empresas e plataformas citadas.</p>
+    </div>
+  </div>
+</div>
+
+<div class="lp-bar" id="barra-compra">
+  <span class="lp-bar-txt"><b>Lucrando com IA</b><span>50 formas + 5 bônus</span></span>
+  <a class="lp-cta lp-cta-sm lp-buy" href="https://pay.kiwify.com.br/JygjXMN">Quero o meu</a>
+</div>
+
+<a class="lp-totop" href="#topo" aria-label="Voltar ao topo"><svg aria-hidden="true"><use href="#i-up"/></svg></a>
+
+<footer class="mursa-footer mursa-footer--cols">
+  <div class="mursa-footer__wrap">
+    <div class="mursa-footer__brand">
+      <a class="mursa-footer__logo" href="https://mursagroup.com/" target="_blank" rel="noopener" aria-label="Mursa Group (abre o site da Mursa Group)">
+        <img src="/ebook/08/assets/img/mursa-group-logo.png" alt="Mursa Group" width="758" height="520">
+      </a>
+      <p class="mursa-footer__tag">Qualidade que define nossa identidade.</p>
+      <ul class="mursa-social">
+      <li><a class="mursa-social__a mursa-social__a--ig" href="https://www.instagram.com/mursagroup/" target="_blank" rel="noopener" aria-label="Mursa Group no Instagram (abre em nova aba)"><span class="mursa-social__txt">Instagram</span></a></li>
+      <li><a class="mursa-social__a mursa-social__a--yt" href="https://www.youtube.com/@mursagroup" target="_blank" rel="noopener" aria-label="Mursa Group no YouTube (abre em nova aba)"><span class="mursa-social__txt">YouTube</span></a></li>
+      <li><a class="mursa-social__a mursa-social__a--tt" href="https://tiktok.com/@mursagroup" target="_blank" rel="noopener" aria-label="Mursa Group no TikTok (abre em nova aba)"><span class="mursa-social__txt">TikTok</span></a></li>
+      <li><a class="mursa-social__a mursa-social__a--x" href="https://x.com/mursagroup" target="_blank" rel="noopener" aria-label="Mursa Group no X (abre em nova aba)"><span class="mursa-social__txt">X</span></a></li>
+    </ul>
+    </div>
+    <nav class="mursa-footer__col" aria-label="Legal">
+      <p class="mursa-footer__h">Legal</p>
+      <ul><li><a href="https://www.mursagroup.com/footer/termos.html">Termos de uso</a></li><li><a href="https://www.mursagroup.com/footer/privacidade.html">Privacidade e segurança</a></li><li><a href="https://www.mursagroup.com/footer/cookies.html">Cookies</a></li></ul>
+    </nav>
+    <nav class="mursa-footer__col" aria-label="Compras">
+      <p class="mursa-footer__h">Compras</p>
+      <ul><li><a href="https://www.mursagroup.com/footer/compras.html">Compras e reembolso</a></li><li><a href="https://www.mursagroup.com/footer/afiliados.html">Programa de afiliados</a></li><li><a href="https://www.mursagroup.com/footer/aviso.html">Aviso legal</a></li></ul>
+    </nav>
+    <nav class="mursa-footer__col" aria-label="Site">
+      <p class="mursa-footer__h">Site</p>
+      <ul><li><a href="https://www.mursagroup.com/footer/propriedade.html">Propriedade intelectual</a></li><li><a href="https://www.mursagroup.com/footer/acessibilidade.html">Acessibilidade</a></li><li><a href="https://www.mursagroup.com/footer/mapa.html">Mapa do site</a></li></ul>
+    </nav>
+  </div>
+  <div class="mursa-footer__bottom">
+    <p class="mursa-footer__copy">© 2027 <strong>Mursa Group</strong>. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script src="/ebook/08/assets/js/script.js"></script>
+</body>
+</html>

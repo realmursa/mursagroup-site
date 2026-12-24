@@ -1,0 +1,91 @@
+PÁGINA DE VENDAS: LUCRANDO COM IA
+==================================
+
+ARQUIVOS
+  index.html                         página completa
+  assets/css/style.css               visual (cores, tipografia, layout)
+  assets/js/script.js                interações e CONFIGURAÇÃO (preço e link)
+  assets/img/og-lucrando-com-ia.jpg  imagem que aparece ao compartilhar o link (1200x630)
+  assets/css/mursa-footer.css        rodapé padrão Mursa Group, modelo em colunas (funciona antes ou depois do Bootstrap)
+  assets/img/mursa-group-logo.png    logo oficial da Mursa Group (fundo transparente)
+
+Não usa jQuery, Bootstrap nem bibliotecas. Só o Google Fonts (Plus Jakarta Sans + Inter).
+Todas as classes começam com "lp-", então a página funciona sozinha ou dentro do Bootstrap Studio
+sem conflito com as classes do Bootstrap.
+
+
+ANTES DE PUBLICAR (OBRIGATÓRIO)
+-------------------------------
+1) Link, preço e acesso JÁ CONFIGURADOS (topo de assets/js/script.js, bloco LP_CONFIG):
+     checkoutUrl: "https://pay.kiwify.com.br/JygjXMN"
+     price:       "R$ 19,90"
+     priceNote:   "Pagamento único, acesso para sempre"
+   O mesmo link e preço também estão escritos no index.html (funcionam mesmo sem JavaScript).
+   Para mudar no futuro, altere nos dois lugares.
+
+2) A logo da Mursa Group já está em assets/img/mursa-group-logo.png.
+
+3) No index.html, troque o caminho da imagem de compartilhamento por um endereço completo
+   depois de publicar (WhatsApp, Instagram e Facebook exigem URL absoluta):
+     <meta property="og:image" content="https://SEU-DOMINIO.com/assets/img/og-lucrando-com-ia.jpg">
+
+4) Garantia: a página diz "7 dias de garantia" (prazo mínimo de arrependimento do Código de
+   Defesa do Consumidor para compras on-line). Confira se a sua plataforma está configurada
+   com 7 dias. Se usar outro prazo, troque "7" no index.html (busque por "7 dias").
+
+
+RASTREIO DAS REDES SOCIAIS
+--------------------------
+Os parâmetros da URL (utm_source, utm_medium, utm_campaign, utm_content, utm_term, src, sck,
+xcod) são repassados automaticamente para o link do checkout. Exemplo de link para a bio:
+  https://SEU-DOMINIO.com/?utm_source=instagram&utm_medium=bio&src=instagram
+
+
+COMO PUBLICAR
+-------------
+Qualquer hospedagem de site estático serve (Hostinger, Netlify, Vercel, GitHub Pages etc.):
+envie a pasta inteira mantendo a estrutura de pastas.
+
+No Bootstrap Studio:
+  1. Use a opção de importar arquivos do Bootstrap Studio para trazer index.html,
+     style.css e script.js (ou crie os arquivos no projeto e cole o conteúdo).
+  2. Arraste as imagens de assets/img para Images (mantenha os nomes).
+  3. As fontes já são carregadas pelo <link> do Google Fonts no index.html.
+  4. As interações só rodam no Preview (o editor não executa JavaScript),
+     mas todo o conteúdo fica visível no editor.
+
+
+O QUE A PÁGINA TEM (VERSÃO 2)
+-----------------------------
+Estrutura simples, uma ideia por seção:
+  1. Topo: promessa clara, botão de compra e a capa do ebook flutuando com brilho e selos
+  2. Faixa animada com os nomes das 50 formas
+  3. Como funciona em 3 passos (escolha, copie, faça)
+  4. O que tem dentro: números do ebook e os 8 capítulos (toque para abrir a lista)
+  5. Exemplo real da Forma 01 com botão "Copiar prompt"
+  6. Antes x depois
+  7. Os 5 bônus
+  8. Para quem é (e para quem não é)
+  9. Oferta com garantia de 7 dias
+ 10. Perguntas frequentes
+ 11. Chamada final e rodapé padrão Mursa Group
+
+Visual: fundos com aurora nas cores dos capítulos, textura granulada, quadriculado suave,
+pontilhado de caderno nas seções claras e ondas ligando uma seção à outra.
+Animações: entrada do topo, capa flutuando e acompanhando o mouse, órbita girando, faixa de
+formas passando, conteúdo surgindo ao rolar, contadores, brilho no botão de compra e selo
+da garantia girando. Tudo desliga quando o celular está com "reduzir movimento" ativado, e
+as animações de fundo pausam quando a seção sai da tela (para não pesar no celular).
+Sem JavaScript, todo o conteúdo continua visível.
+
+Nada foi inventado: não há depoimentos, números de vendas nem resultados. Se você tiver
+depoimentos reais (prints de compradores), dá para incluir uma seção antes da oferta.
+
+COMPATIBILIDADE COM O BOOTSTRAP 5
+---------------------------------
+- Todas as classes do site começam com "lp-" (página) ou "mursa-" (rodapé). Nenhuma tem o
+  mesmo nome de uma classe do Bootstrap.
+- Os estilos base usam seletores "html body", "html a", "html h2", "html ul" etc., que vencem
+  o reboot do Bootstrap em qualquer ordem de carregamento, sem sobrescrever as classes do site.
+- Botões, links, títulos e cartões têm cor definida também no hover e no focus.
+- Testado com o Bootstrap 5.3 carregado antes e depois do style.css: visual idêntico.
