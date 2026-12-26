@@ -227,3 +227,59 @@ html .vp-manda .vp-form-note{margin:18px auto 0}
 /* Ajustes de responsividade */
 @media(max-width:380px){.vp-ticket h3{font-size:16px}}
 @media(max-height:599px){.vp-top{position:relative}}
+
+/* Formulário de contato (FormSubmit → mursagroup@gmail.com) */
+.vp-manda .vp-manda-lead{margin:26px auto 32px}
+.vp-fcard{position:relative;max-width:880px;margin:8px auto 0;background:var(--pap);color:var(--ink);border:3px solid var(--ink);border-radius:22px;box-shadow:10px 12px 0 var(--ink);padding:clamp(22px,4vw,44px);text-align:left;transform:rotate(-.5deg)}
+.vp-fcard::before,.vp-fcard::after{content:"";position:absolute;top:-14px;width:96px;height:28px;background:#ffffffc0;border:0}
+.vp-fcard::before{left:12%;transform:rotate(-6deg)}.vp-fcard::after{right:12%;transform:rotate(5deg)}
+html .vp-fcard h3{font:clamp(24px,3vw,34px)/1.05 var(--t);color:var(--ink);margin:0}
+html .vp-manda .vp-fcard p{color:var(--ink);font-weight:600;font-size:16px;max-width:none;margin:8px 0 0;text-align:left}
+html .vp-fcard b{color:var(--mag)}
+html .vp-fcard i{font-style:normal;font-weight:600;color:#55566a}
+html .vp-fcard a{color:var(--cob);text-decoration:underline;font-weight:800}
+html .vp-fcard a:hover,html .vp-fcard a:focus{color:var(--mag);text-decoration:underline}
+html .vp-f-group{border:0;border-top:2px dashed var(--ink);margin:24px 0 0;padding:22px 0 4px;min-width:0}
+html .vp-f-leg{float:none;width:auto;display:flex;align-items:center;gap:10px;font:20px/1.1 var(--t);color:var(--ink);margin:0 0 16px;padding:0}
+.vp-f-leg span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--yel);font:15px/1 var(--t);flex:none}
+.vp-f-grid{display:grid;gap:0 18px}
+@media(min-width:700px){.vp-f-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vp-f-full{grid-column:1/-1}}
+.vp-f-field{margin-bottom:18px;min-width:0}
+html .vp-form label,html .vp-f-lab{display:block;font:800 15px/1.35 var(--b);color:var(--ink);margin:0 0 8px}
+html .vp-form input[type=text],html .vp-form input[type=tel],html .vp-form input[type=email],html .vp-form select,html .vp-form textarea{display:block;width:100%;min-height:52px;margin:0;padding:12px 14px;font:600 16px/1.4 var(--b);color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:12px;box-shadow:3px 4px 0 var(--ink);-webkit-appearance:none;appearance:none;transition:border-color .15s,box-shadow .15s}
+html .vp-form textarea{min-height:140px;resize:vertical}
+html .vp-form select{padding-right:44px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23111114' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 14px center/18px no-repeat;cursor:pointer}
+html .vp-form ::placeholder{color:#8a8a99;opacity:1}
+html .vp-form input:focus,html .vp-form select:focus,html .vp-form textarea:focus{outline:none;border-color:var(--cob);box-shadow:3px 4px 0 var(--cob);color:var(--ink)}
+html .vp-form [aria-invalid=true]{border-color:#D4006F;box-shadow:3px 4px 0 #D4006F}
+.vp-f-err{display:block;margin-top:7px;font:700 14px/1.3 var(--b);color:#C10063}
+.vp-f-err:empty{display:none}
+.vp-f-count{display:block;text-align:right;font:600 13px/1 var(--b);color:#55566a;margin-top:6px}
+.vp-f-chips{display:flex;flex-wrap:wrap;gap:10px}
+html label.vp-f-chip{position:relative;display:inline-flex;margin:0;cursor:pointer}
+.vp-f-chip input,.vp-f-check input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.vp-f-chip span{display:inline-flex;align-items:center;min-height:46px;padding:10px 16px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font:800 15px/1.2 var(--b);box-shadow:3px 4px 0 var(--ink);transition:transform .2s cubic-bezier(.3,1.8,.5,1),background .15s}
+.vp-f-chip:hover span{transform:rotate(-2deg) scale(1.04);color:var(--ink)}
+.vp-f-chip input:checked+span{background:var(--mag);color:#fff;transform:rotate(-2deg)}
+.vp-f-chip input:focus-visible+span,.vp-f-check input:focus-visible+span::before{outline:3px solid var(--cob);outline-offset:3px}
+.vp-f-chips[data-invalid=true] .vp-f-chip span{border-color:#D4006F}
+html label.vp-f-check{position:relative;display:block;margin:6px 0 4px;font:600 15px/1.45 var(--b);color:var(--ink);cursor:pointer;min-height:44px}
+.vp-f-check span::before{content:"";position:absolute;left:0;top:-1px;display:block;width:26px;height:26px;margin:0;border:3px solid var(--ink);border-radius:8px;background:#fff;box-shadow:2px 3px 0 var(--ink)}
+.vp-f-check span{display:block;position:relative;padding:1px 0 0 40px}
+.vp-f-check input:checked+span::before{background:var(--grn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 12 5 5 9-10' fill='none' stroke='%23111114' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.vp-f-check input[aria-invalid=true]+span::before{border-color:#D4006F}
+html button.vp-f-send{margin-top:22px;width:100%;justify-content:center;min-height:64px;font-size:clamp(18px,2vw,22px)}
+html button.vp-f-send:disabled{opacity:.7;cursor:wait}
+html .vp-manda .vp-fcard .vp-f-status{font-weight:700;margin-top:12px;text-align:center;min-height:1.4em}
+.vp-f-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.vp-f-done{text-align:center;padding:20px 0 6px}
+html .vp-manda .vp-fcard .vp-f-done p{text-align:center;max-width:34em;margin:12px auto 22px}
+.vp-f-stamp{display:inline-block;font:clamp(28px,5vw,44px)/1 var(--t);color:var(--mag);border:4px solid var(--mag);padding:10px 18px;transform:rotate(-8deg);margin-bottom:18px;animation:vp-stamp .55s both cubic-bezier(.3,1.8,.5,1)}
+html button.vp-f-again{transform:rotate(-1deg)}
+html button.vp-f-again:hover,html button.vp-f-again:focus{color:#fff}
+html button.vp-f-send:hover,html button.vp-f-send:focus{color:var(--ink)}
+@media(max-width:480px){.vp-fcard{transform:none;border-radius:18px}.vp-fcard::before,.vp-fcard::after{width:70px}}
+html .vp-form input[type=checkbox],html .vp-form input[type=radio],html .vp-form input[type=hidden]{font:inherit;margin:0;padding:0}
+html .vp-fcard button{-webkit-appearance:button;appearance:button}
+.vp-f-hp{display:none!important}
+html .vp-f-check a{display:inline-block;padding:14px 2px;margin:-14px -2px}

@@ -358,7 +358,7 @@
             <p class="poster__tag">Papel</p>
             <h3 class="poster__name">Pro Players</h3>
             <p class="poster__desc">Para quem quer representar a SKL em campeonatos e no cenário competitivo de Fortnite. Traga seu histórico e, se tiver, resultados verificáveis.</p>
-            <a class="poster__cta" href="https://www.instagram.com/sklteamgg/" target="_blank" rel="noopener">Falar no Instagram<span class="sr-only"> sobre Pro Players (abre em nova aba)</span></a>
+            <a class="poster__cta" href="#candidatura" data-apply-role="Pro Player">Quero me candidatar<span class="sr-only"> como Pro Player</span></a>
           </div>
           <i class="poster__glare" aria-hidden="true"></i>
         </article>
@@ -370,7 +370,7 @@
             <p class="poster__tag">Papel</p>
             <h3 class="poster__name">Influencers</h3>
             <p class="poster__desc">Para criadores de conteúdo que querem representar a SKL, fortalecer a comunidade e levar a organização para mais gente.</p>
-            <a class="poster__cta" href="https://www.instagram.com/sklteamgg/" target="_blank" rel="noopener">Falar no Instagram<span class="sr-only"> sobre Influencers (abre em nova aba)</span></a>
+            <a class="poster__cta" href="#candidatura" data-apply-role="Influencer">Quero me candidatar<span class="sr-only"> como Influencer</span></a>
           </div>
           <i class="poster__glare" aria-hidden="true"></i>
         </article>
@@ -382,7 +382,7 @@
             <p class="poster__tag">Papel</p>
             <h3 class="poster__name">Designers</h3>
             <p class="poster__desc">Para profissionais criativos que querem desenvolver artes, materiais gráficos e conteúdos visuais, sempre a partir da identidade oficial.</p>
-            <a class="poster__cta" href="https://www.instagram.com/sklteamgg/" target="_blank" rel="noopener">Falar no Instagram<span class="sr-only"> sobre Designers (abre em nova aba)</span></a>
+            <a class="poster__cta" href="#candidatura" data-apply-role="Designer">Quero me candidatar<span class="sr-only"> como Designer</span></a>
           </div>
           <i class="poster__glare" aria-hidden="true"></i>
         </article>
@@ -394,13 +394,106 @@
             <p class="poster__tag">Papel</p>
             <h3 class="poster__name">Administrators</h3>
             <p class="poster__desc">Para quem quer cuidar da organização interna, da gestão e do desenvolvimento da estrutura administrativa da SKL.</p>
-            <a class="poster__cta" href="https://www.instagram.com/sklteamgg/" target="_blank" rel="noopener">Falar no Instagram<span class="sr-only"> sobre Administrators (abre em nova aba)</span></a>
+            <a class="poster__cta" href="#candidatura" data-apply-role="Administrator">Quero me candidatar<span class="sr-only"> como Administrator</span></a>
           </div>
           <i class="poster__glare" aria-hidden="true"></i>
         </article>
       </div>
 
-      <p class="note">Para manifestar interesse, envie uma mensagem para <a href="https://www.instagram.com/sklteamgg/" target="_blank" rel="noopener">@sklteamgg</a> no Instagram dizendo qual papel você escolheu. Requisitos e etapas de seleção serão divulgados pela SKL.</p>
+      <p class="note">Escolheu seu papel? <a href="#candidatura">Preencha a candidatura</a> logo abaixo. Requisitos e etapas de seleção serão divulgados pela SKL.</p>
+    </div>
+  </section>
+
+  <!-- ============================ CANDIDATURA ============================ -->
+  <section class="apply" id="candidatura" aria-labelledby="apply-title">
+    <div class="frame apply__grid">
+      <div class="apply__intro">
+        <h2 class="kicker">Candidatura</h2>
+        <p class="apply__title" id="apply-title">Faça parte da SKL.</p>
+        <p class="lede">Escolha a vaga, conte um pouco sobre você e deixe seu WhatsApp e e-mail. A equipe da SKL analisa cada candidatura e entra em contato com quem for selecionado.</p>
+        <p class="apply__small">Leva cerca de 2 minutos. Campos com * são obrigatórios.</p>
+      </div>
+
+      <form class="apply__form" id="apply-form" action="https://formsubmit.co/mursagroup@gmail.com" method="post" novalidate>
+        <input type="hidden" name="_subject" value="Nova candidatura SKL">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input class="apply__trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="apply__fields">
+          <div class="apply__field apply__field--full">
+            <label class="apply__label" for="ap-vaga">Vaga *</label>
+            <select class="apply__input" id="ap-vaga" name="Vaga" required>
+              <option value="" selected disabled>Escolha uma vaga</option>
+              <option>Pro Player</option>
+              <option>Influencer</option>
+              <option>Designer</option>
+              <option>Administrator</option>
+              <option>Outra função</option>
+            </select>
+            <p class="apply__err" id="ap-vaga-err"></p>
+          </div>
+
+          <div class="apply__field">
+            <label class="apply__label" for="ap-nome">Nome *</label>
+            <input class="apply__input" id="ap-nome" name="Nome" type="text" autocomplete="name" maxlength="80" required>
+            <p class="apply__err" id="ap-nome-err"></p>
+          </div>
+          <div class="apply__field">
+            <label class="apply__label" for="ap-whats">WhatsApp *</label>
+            <input class="apply__input" id="ap-whats" name="WhatsApp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678" maxlength="20" required>
+            <p class="apply__err" id="ap-whats-err"></p>
+          </div>
+
+          <div class="apply__field">
+            <label class="apply__label" for="ap-email">E-mail *</label>
+            <input class="apply__input" id="ap-email" name="email" type="email" autocomplete="email" maxlength="120" required>
+            <p class="apply__err" id="ap-email-err"></p>
+          </div>
+
+          <div class="apply__field">
+            <label class="apply__label" for="ap-idade">Idade *</label>
+            <input class="apply__input" id="ap-idade" name="Idade" type="number" inputmode="numeric" min="10" max="99" required>
+            <p class="apply__err" id="ap-idade-err"></p>
+          </div>
+
+          <div class="apply__field apply__field--full">
+            <label class="apply__label" for="ap-tempo">Tempo disponível *</label>
+            <select class="apply__input" id="ap-tempo" name="Tempo disponível" required>
+              <option value="" selected disabled>Escolha</option>
+              <option>Algumas horas por semana</option>
+              <option>Algumas horas por dia</option>
+              <option>Dedicação total</option>
+            </select>
+            <p class="apply__err" id="ap-tempo-err"></p>
+          </div>
+
+          <div class="apply__field apply__field--full">
+            <label class="apply__label" for="ap-extra" id="ap-extra-label">Conte sua experiência na função *</label>
+            <input class="apply__input" id="ap-extra" name="Experiência" type="text" maxlength="200" required>
+            <p class="apply__err" id="ap-extra-err"></p>
+          </div>
+
+          <div class="apply__field apply__field--full">
+            <label class="apply__label" for="ap-porque">Por que você quer entrar na SKL? *</label>
+            <textarea class="apply__input apply__input--area" id="ap-porque" name="Por que quer entrar" rows="4" maxlength="600" required></textarea>
+            <p class="apply__err" id="ap-porque-err"></p>
+          </div>
+
+          <div class="apply__field apply__field--full">
+            <label class="apply__check" for="ap-ok">
+              <input id="ap-ok" name="Autorização" type="checkbox" value="Sim" required>
+              <span>Autorizo a SKL a usar estes dados só para analisar minha candidatura e falar comigo pelo WhatsApp ou e-mail. *</span>
+            </label>
+            <p class="apply__err" id="ap-ok-err"></p>
+          </div>
+        </div>
+
+        <div class="apply__send">
+          <button class="cta cta--grad apply__btn" type="submit">Enviar candidatura</button>
+          <p class="apply__status" id="apply-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
     </div>
   </section>
 
@@ -479,5 +572,6 @@
 </footer>
 
 <script src="/sklteam/assets/js/main.js"></script>
+<script src="/sklteam/assets/js/apply.js"></script>
 </body>
 </html>

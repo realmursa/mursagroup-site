@@ -3,9 +3,10 @@
    ===================================================================== */
 {
   /* ====== CONTATO ======
-     Todos os botões de contato abrem este formulário do Google, em nova aba.
-     Para trocar, mude só este link. */
-  const FORM = "https://forms.gle/HNDeQMqZvBXJnAUB8";
+     E-mail que recebe os projetos enviados pelo formulário do site (serviço FormSubmit).
+     Na 1ª mensagem, o FormSubmit manda um e-mail de ativação para este endereço: é só confirmar.
+     Depois, se quiser esconder o e-mail do código, troque pelo código que o FormSubmit enviar. */
+  const FORM_EMAIL = "mursagroup@gmail.com";
   /* ===================== */
 
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -210,12 +211,95 @@
     heroes.forEach(x => { x.setAttribute("aria-pressed", x === h && on); $(".ls-pick", x).textContent = x === h && on ? "Escolhido!" : "Sou eu"; });
   }));
 
-  /* ---------- contato: abre o formulário ---------- */
+  /* ---------- contato: rola até o formulário e já preenche o que a pessoa marcou ---------- */
+  const form = $("#lsForm"), done = $("#lsDone"), statusEl = $("#fStatus"), sendBtn = $("#fSend");
+  const fill = from => {
+    if (from && from.hasAttribute("data-serv") && service) {
+      const c = $$('input[name="Serviços"]', form).find(x => x.value === service); if (c) c.checked = true;
+    }
+    const h = heroes.find(x => x.getAttribute("aria-pressed") === "true");
+    if (h) {
+      const map = { "Servidores de Discord": "Servidor de Discord", "Times de E-Sports": "Time de E-Sports", "Empresas": "Empresa", "Marcas pessoais": "Marca pessoal", "Criadores de conteúdo": "Criador de conteúdo", "Streamers": "Streamer", "Marcas de roupas": "Marca de roupas", "Comunidades digitais": "Comunidade digital" };
+      const r = $$('input[name="Perfil"]', form).find(x => x.value === map[$(".ls-h3", h).textContent]); if (r) r.checked = true;
+    }
+    $("#fDiag").value = picked().map(x => x.dataset.say).join("; ");
+  };
   $$("[data-contact]").forEach(b => {
-    b.href = FORM; b.target = "_blank"; b.rel = "noopener";
+    b.setAttribute("href", "#contato"); b.removeAttribute("target");
     b.addEventListener("click", e => {
+      e.preventDefault();
       $$("dialog[open]").forEach(d => d.close ? d.close() : d.removeAttribute("open"));
+      fill(b);
       if (e.clientX) confetti(e.clientX, e.clientY, 26);
+      $("#contato").scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(() => { (done.hidden ? $("#fNome") : done).focus({ preventScroll: true }); }, 700);
     });
   });
+
+  /* máscara do WhatsApp: (11) 91234-5678 */
+  const zap = $("#fZap");
+  zap.addEventListener("input", () => {
+    const d = zap.value.replace(/\D/g, "").slice(0, 11);
+    zap.value = d.length > 10 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d.length ? `(${d}` : "";
+  });
+
+  /* validação: mensagem curta embaixo de cada campo */
+  const RULES = {
+    fNome: v => v.trim().length >= 2 || "Escreve seu nome.",
+    fEmail: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || "Esse e-mail não parece certo.",
+    fZap: v => v.replace(/\D/g, "").length >= 10 || "Coloca o WhatsApp com DDD.",
+    fMarca: v => v.trim().length >= 2 || "Qual é o nome da marca ou do projeto?",
+    fPerfil: () => !!$('input[name="Perfil"]:checked', form) || "Escolhe uma opção.",
+    fServ: () => !!$('input[name="Serviços"]:checked', form) || "Marca pelo menos uma opção.",
+    fChecks: () => ($("#fIdade").checked && $("#fLgpd").checked) || "Marca as duas confirmações para enviar."
+  };
+  const check = id => {
+    const el = $("#" + id), res = RULES[id](el && el.value !== undefined ? el.value : "");
+    const msg = res === true ? "" : res; $("#" + id + "E").textContent = msg;
+    const t = id === "fChecks" ? null : el;
+    if (t) { t.setAttribute("aria-invalid", msg ? "true" : "false"); t.setAttribute("aria-describedby", id + "E"); }
+    return !msg;
+  };
+  const idOf = el => el.name === "Perfil" ? "fPerfil" : el.name === "Serviços" ? "fServ" : (el.id === "fIdade" || el.id === "fLgpd") ? "fChecks" : el.id;
+  form.addEventListener("input", e => { const id = idOf(e.target); if (RULES[id] && $("#" + id + "E").textContent) check(id); });
+  form.addEventListener("change", e => { const id = idOf(e.target); if (RULES[id] && (e.target.type === "radio" || e.target.type === "checkbox" || e.target.tagName === "SELECT")) check(id); });
+  form.addEventListener("focusout", e => { const id = idOf(e.target); if (RULES[id] && e.target.value && !/radio|checkbox/.test(e.target.type)) check(id); });
+
+  const data = () => {
+    const o = {};
+    for (const [k, v] of new FormData(form)) { if (k === "_honey" || v === "") continue; o[k] = o[k] ? o[k] + ", " + v : v; }
+    return o;
+  };
+  const textOf = o => Object.entries(o).filter(([k, v]) => !k.startsWith("_") && v).map(([k, v]) => `${k}: ${v}`).join("\n");
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (form.elements._honey.value) return;
+    const bad = Object.keys(RULES).filter(id => !check(id));
+    if (bad.length) {
+      statusEl.textContent = bad.length === 1 ? "Falta 1 campo. Dá uma olhada no que ficou marcado em vermelho." : `Faltam ${bad.length} campos. Dá uma olhada no que ficou marcado em vermelho.`;
+      const first = $("#" + bad[0]), f = first.matches(".ls-chips2") ? first.querySelector("input") : bad[0] === "fChecks" ? $("#fIdade") : first;
+      f.closest(".ls-field, .ls-checks").scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => f.focus({ preventScroll: true }), 450);
+      return;
+    }
+    const o = data();
+    sendBtn.disabled = true; $("span", sendBtn).textContent = "Enviando..."; statusEl.textContent = "";
+    try {
+      const r = await fetch(`https://formsubmit.co/ajax/${FORM_EMAIL}`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(o) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) !== "true") throw new Error(j.message || "falha");
+      $("#fDoneName").textContent = o.Nome.trim().split(/\s+/)[0];
+      form.hidden = true; done.hidden = false; done.focus();
+      const b = done.getBoundingClientRect(); confetti(b.left + b.width / 2, b.top + 120, 40);
+      form.reset();
+    } catch (err) {
+      statusEl.textContent = "Não deu para enviar agora. Tenta de novo em instantes ou ";
+      const c = document.createElement("button"); c.type = "button"; c.className = "ls-linkbtn"; c.textContent = "copie suas respostas";
+      c.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(textOf(o)); c.textContent = "respostas copiadas!"; } catch { c.textContent = "não deu para copiar"; }
+      });
+      statusEl.append(c, ` e mande para ${FORM_EMAIL}.`);
+    } finally { sendBtn.disabled = false; $("span", sendBtn).textContent = "Enviar meu projeto"; }
+  });
+  $("#fAgain").addEventListener("click", () => { done.hidden = true; form.hidden = false; $("#fNome").focus(); });
 }

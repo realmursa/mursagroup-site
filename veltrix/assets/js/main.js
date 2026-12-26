@@ -93,3 +93,69 @@ document.querySelectorAll('[data-burst]').forEach(b=>b.addEventListener('click',
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vp-in');io.unobserve(e.target)}}),{threshold:.2});
 document.querySelectorAll('.vp-rv,.vp-chk').forEach(el=>io.observe(el));
 }
+
+/* Formulário de contato: validação, máscara e envio para mursagroup@gmail.com pelo FormSubmit */
+{
+const $=id=>document.getElementById(id);
+const form=$('vp-form');
+if(form){
+const ENDPOINT='https://formsubmit.co/ajax/mursagroup@gmail.com';
+const whats=$('vp-whats'),desc=$('vp-desc'),count=$('vp-desc-count'),status=$('vp-status'),send=$('vp-send'),done=$('vp-done');
+const checked=name=>[...form.querySelectorAll(`input[name="${name}"]`)].some(i=>i.checked);
+const rules=[
+ ['vp-nome',()=>$('vp-nome').value.trim().length>=2,'Escreva seu nome.'],
+ ['vp-whats',()=>{const d=whats.value.replace(/\D/g,'');return d.length===10||d.length===11},'Informe um WhatsApp com DDD, como (11) 91234-5678.'],
+ ['vp-email',()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('vp-email').value.trim()),'Informe um e-mail válido, como voce@email.com.'],
+ ['vp-tipo',()=>!!$('vp-tipo').value,'Escolha o que você quer criar.'],
+ ['vp-plat',()=>checked('Plataformas'),'Marque pelo menos uma opção.'],
+ ['vp-desc',()=>desc.value.trim().length>=20,'Conte um pouco mais sobre a ideia (pelo menos 20 caracteres).'],
+ ['vp-etapa',()=>checked('Fase do projeto'),'Escolha a fase do projeto.'],
+ ['vp-idade',()=>$('vp-idade').checked,'É preciso ter 18 anos ou mais para contratar.'],
+ ['vp-lgpd',()=>$('vp-lgpd').checked,'É preciso aceitar o uso dos dados para enviar.']
+];
+const target=id=>id==='vp-plat'?$('vp-plat'):id==='vp-etapa'?form.querySelector('input[name="Fase do projeto"]').closest('.vp-f-chips'):$(id);
+rules.forEach(([id])=>{const t=target(id),err=id+'-err';if(t.tagName==='DIV')t.setAttribute('aria-describedby',err);else t.setAttribute('aria-describedby',err)});
+const show=(id,ok,msg)=>{const t=target(id);$(id+'-err').textContent=ok?'':msg;if(t.tagName==='DIV')t.dataset.invalid=String(!ok);else t.setAttribute('aria-invalid',String(!ok));return ok};
+const check=id=>{const r=rules.find(x=>x[0]===id);return show(id,r[1](),r[2])};
+const touched=new Set();
+form.addEventListener('input',e=>{const f=e.target.closest('.vp-f-field,.vp-f-check');const r=rules.find(([id])=>{const t=target(id);return t===e.target||t.contains(e.target)});if(r&&touched.has(r[0]))check(r[0])});
+form.addEventListener('change',e=>{const r=rules.find(([id])=>{const t=target(id);return t===e.target||t.contains(e.target)});if(r){touched.add(r[0]);check(r[0])}});
+form.addEventListener('focusout',e=>{const r=rules.find(([id])=>$(id)===e.target);if(r&&e.target.value){touched.add(r[0]);check(r[0])}});
+/* Máscara do WhatsApp: (11) 91234-5678 */
+whats.addEventListener('input',()=>{let d=whats.value.replace(/\D/g,'').slice(0,11);let v=d;if(d.length>2)v=`(${d.slice(0,2)}) ${d.slice(2)}`;if(d.length>6)v=`(${d.slice(0,2)}) ${d.slice(2,d.length===11?7:6)}-${d.slice(d.length===11?7:6)}`;whats.value=v});
+/* Contador da descrição */
+const upd=()=>{count.textContent=`${desc.value.length} / 3000`};desc.addEventListener('input',upd);upd();
+/* Envio */
+form.addEventListener('submit',async e=>{
+ e.preventDefault();status.textContent='';
+ const bad=rules.filter(([id])=>!check(id));rules.forEach(([id])=>touched.add(id));
+ if(bad.length){status.textContent=bad.length===1?'Falta 1 campo para enviar.':`Faltam ${bad.length} campos para enviar.`;const t=target(bad[0][0]);(t.tagName==='DIV'?t.querySelector('input'):t).focus();return}
+ const fd=new FormData(form);
+ if(fd.get('_honey')){form.hidden=true;done.hidden=false;return}
+ send.disabled=true;send.textContent='Enviando…';
+ try{
+  const res=await fetch(ENDPOINT,{method:'POST',headers:{Accept:'application/json'},body:fd});
+  const j=await res.json().catch(()=>({}));
+  if(!res.ok||String(j.success)!=='true')throw new Error(j.message||'falha');
+  form.hidden=true;done.hidden=false;done.focus();form.reset();upd();touched.clear();
+ }catch(err){
+  /* Se o envio em segundo plano falhar, envia pelo modo normal do FormSubmit */
+  status.textContent='Enviando pelo modo alternativo…';
+  HTMLFormElement.prototype.submit.call(form);
+ }finally{send.disabled=false;send.textContent='Enviar meu projeto →'}
+});
+$('vp-again').addEventListener('click',()=>{done.hidden=true;form.hidden=false;status.textContent='';rules.forEach(([id])=>show(id,true,''));$('vp-nome').focus()});
+/* "Pedir minha proposta" do combo já preenche o formulário */
+const cta=$('vp-receipt-cta');
+if(cta)cta.addEventListener('click',()=>{
+ const p=document.querySelector('#vp-o1 .vp-opt[aria-pressed=true]')?.textContent.trim();
+ const g=document.querySelector('#vp-o2 .vp-opt[aria-pressed=true]')?.textContent.trim();
+ const xs=[...document.querySelectorAll('#vp-o3 .vp-opt[aria-pressed=true]')].map(b=>b.textContent.trim());
+ const map={'Celular':['Aplicativo para celular',['Android','iPhone (iOS)']],'Computador':['Programa para computador',['Windows']],'Web / SaaS':['Plataforma web ou SaaS',['Navegador (web)']]};
+ const m=map[p];
+ if(m){$('vp-tipo').value=m[0];form.querySelectorAll('input[name="Plataformas"]').forEach(i=>{i.checked=m[1].includes(i.value)})}
+ if(!desc.value.trim()&&g){desc.value=`Montei no combo do site: ${p} para ${g.toLowerCase()}${xs.length?`, com ${xs.join(', ').toLowerCase()}`:''}. `;upd()}
+ setTimeout(()=>$('vp-nome').focus({preventScroll:true}),700);
+});
+}
+}

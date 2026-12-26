@@ -67,7 +67,7 @@
     <div class="meter">
       <div class="m ap"><div class="av elv"><svg viewBox="0 0 120 120"><path d="M30 84 60 56l30 28" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 56 60 28l30 28" fill="none" stroke="#ff5b3a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div class="mb"><div class="mh"><b>Elevats</b><span class="bot">BOT</span><time class="tm"></time></div>
-          <div class="emb co" aria-live="polite"><b>Medidor de venda perdida</b><div class="bar2"><i id="pbar"></i></div><div id="pnum">0/10</div><p id="ptxt"></p><a class="cta p dc" href="#" style="width:100%">Fazer orçamento <span class="free">grátis</span></a><p class="free-note">✓ Orçamento 100% grátis e sem compromisso, direto no Discord.</p><p class="note" style="margin:10px 0 0">Brincadeira de autoavaliação, não mede teu faturamento.</p></div>
+          <div class="emb co" aria-live="polite"><b>Medidor de venda perdida</b><div class="bar2"><i id="pbar"></i></div><div id="pnum">0/10</div><p id="ptxt"></p><a class="cta p dc" href="#" style="width:100%">Fazer orçamento <span class="free">grátis</span></a><p class="free-note">✓ Orçamento 100% grátis e sem compromisso. É só preencher o formulário.</p><p class="note" style="margin:10px 0 0">Brincadeira de autoavaliação, não mede teu faturamento.</p></div>
         </div></div>
     </div>
   </div>
@@ -168,8 +168,47 @@
     <span class="o" style="width:260px;height:260px;left:-80px;top:-90px"></span><span class="o" style="width:200px;height:200px;right:-60px;bottom:-70px;animation-delay:-4s"></span>
     <h2>Teu concorrente já tá se organizando. E tu?</h2>
     <p>Cada semana com o servidor bagunçado é cliente entrando, olhando e comprando em outro lugar.</p>
-    <a class="cta dc" href="#">Fazer meu orçamento no Discord <span class="free">grátis</span></a>
+    <a class="cta dc" href="#orcamento">Preencher meu orçamento <span class="free">grátis</span></a>
     <p class="free-note">✓ É grátis e sem compromisso. Tu só paga se fechar o projeto.</p>
+  </div>
+
+  <div class="ef-box" id="orcamento">
+    <div class="ef-head">
+      <span class="ef-tag">ORÇAMENTO GRÁTIS</span>
+      <h3>Bora conversar?</h3>
+      <p>Leva menos de 1 minuto. Sem compromisso.</p>
+    </div>
+    <form class="ef" id="ef" novalidate>
+      <input type="text" name="_honey" class="ef-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="ef-grid">
+        <div class="ef-f"><label for="ef-nome">Nome <b class="ef-req">*</b></label><input id="ef-nome" name="nome" autocomplete="name" placeholder="Como a gente te chama" required maxlength="80"><small class="ef-err"></small></div>
+        <div class="ef-f"><label for="ef-nicho">Nicho <b class="ef-req">*</b></label>
+          <select id="ef-nicho" name="nicho" required><option value="">Escolhe uma opção</option><option>Games e GTA RP</option><option>Cursos e mentorias</option><option>Design e criativos</option><option>Conteúdo +18</option><option>Loja ou produto</option><option>Tech, bots e sites</option><option>Comunidade</option><option>Outro</option></select><small class="ef-err"></small></div>
+        <div class="ef-f"><label for="ef-email">E-mail <b class="ef-req">*</b></label><input id="ef-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="teu@email.com" required maxlength="120"><small class="ef-err"></small></div>
+        <div class="ef-f"><label for="ef-whats">WhatsApp <b class="ef-req">*</b></label><input id="ef-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678" required maxlength="20"><small class="ef-err"></small></div>
+      </div>
+      <div class="ef-f"><span class="ef-lb" id="ef-dor-l">O que mais tá pegando? <em>Opcional</em></span>
+        <div class="ef-chips" role="group" aria-labelledby="ef-dor-l" id="ef-dores">
+          <label><input type="checkbox" name="dores" value="Pouca gente chegando"><span>Pouca gente chegando</span></label>
+          <label><input type="checkbox" name="dores" value="Gente chega mas não compra"><span>Ninguém compra</span></label>
+          <label><input type="checkbox" name="dores" value="Servidor bagunçado"><span>Servidor bagunçado</span></label>
+          <label><input type="checkbox" name="dores" value="As vendas caíram"><span>Vendas caíram</span></label>
+        </div></div>
+      <div class="ef-f"><label for="ef-msg">Mensagem <em class="ef-opt">Opcional</em></label><textarea id="ef-msg" name="mensagem" rows="3" maxlength="1500" placeholder="Conta rapidinho sobre teu servidor."></textarea></div>
+      <label class="ef-check ef-small"><input type="checkbox" name="aceite" id="ef-ok" required><span>Aceito que a Elevats use estes dados só pra me responder. <b class="ef-req">*</b></span></label><small class="ef-err ef-err-ok"></small>
+      <label class="ef-check ef-small"><input type="checkbox" name="maior18" id="ef-18" required><span>Tenho 18 anos ou mais. <b class="ef-req">*</b></span></label><small class="ef-err ef-err-18"></small>
+      <div class="ef-send">
+        <button class="cta p" type="submit" id="ef-btn">Quero meu orçamento <span class="free">grátis</span></button>
+        <p class="ef-status" id="ef-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+    <div class="ef-done" id="ef-done" hidden tabindex="-1">
+      <div class="ef-ok">✓</div>
+      <h3>Recebido! Teu orçamento tá a caminho.</h3>
+      <p id="ef-done-t">A Elevats vai te chamar em breve no WhatsApp.</p>
+      <button class="cta g" type="button" id="ef-new">Enviar outro pedido</button>
+    </div>
+    <p class="ef-alt">Prefere falar direto? <a class="dcx" href="#" target="_blank" rel="noopener">Chama a Elevats no Discord</a></p>
   </div>
 </section>
 

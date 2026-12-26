@@ -1,6 +1,13 @@
 {
 /* ===== CONFIGURAÇÃO: cole aqui o link do perfil do Discord da Elevats ===== */
 const DISCORD_URL='https://discord.com/users/1581136382871601352';
+/* ===== CONFIGURAÇÃO DO FORMULÁRIO DE ORÇAMENTO =====
+   Endereço que recebe as respostas (o visitante NÃO sai do site).
+   Exemplos que funcionam sem servidor próprio:
+   - FormSubmit: 'https://formsubmit.co/ajax/SEU-EMAIL@gmail.com'
+   - Formspree:  'https://formspree.io/f/SEU-CODIGO'
+   Vazio = o site mostra o resumo pronto pra pessoa copiar. */
+const FORM_ENDPOINT='https://formsubmit.co/ajax/mursagroup@gmail.com';
 /* ======================================================================== */
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -17,7 +24,8 @@ aB.onclick=()=>{still=!still;try{localStorage.setItem('elevats-anim',still?'off'
 const toast=$('#toast');let tt;
 function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2800)}
 function openDC(){if(DISCORD_URL)window.open(DISCORD_URL,'_blank');else say('O perfil da Elevats no Discord chega em breve!')}
-$$('.dc').forEach(a=>{if(DISCORD_URL){a.href=DISCORD_URL;a.target='_blank';a.rel='noopener'}else a.addEventListener('click',e=>{e.preventDefault();openDC()})});
+$$('.dc').forEach(a=>{a.href='#orcamento';a.dataset.go='orcamento';a.removeAttribute('target')});
+$$('.dcx').forEach(a=>{if(DISCORD_URL)a.href=DISCORD_URL;else a.addEventListener('click',e=>{e.preventDefault();openDC()})});
 
 /* times */
 const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
@@ -117,17 +125,15 @@ let showAll=false;const picked=new Set();
 function roles(){const q=$('#nqi').value.trim().toLowerCase();
   let L=ALL.filter(x=>(cat=='Todos'||x.c==cat)&&(!q||x.n.toLowerCase().includes(q)||x.c.toLowerCase().includes(q)));
   const cut=cat=='Todos'&&!q&&!showAll&&L.length>24;const tot=L.length;if(cut)L=L.filter((x,i)=>i%Math.ceil(tot/24)==0).slice(0,24);
-  $('#roles').innerHTML=(L.length?L.map((x,i)=>'<button type="button" class="role'+(picked.has(x.n)?' on':'')+'" aria-pressed="'+picked.has(x.n)+'" style="--c:'+x.col+';animation-delay:'+Math.min(i*.012,.5)+'s"><i></i>'+x.n+'</button>').join(''):'<p class="note">Não achou? Teu nicho também entra: chama no Discord que a gente avalia.</p>')+(cut?'<button type="button" class="morebtn" id="nall">Ver todos os '+tot+' nichos</button>':'');const na=$('#nall');if(na)na.onclick=()=>{showAll=true;roles()}}
+  $('#roles').innerHTML=(L.length?L.map((x,i)=>'<button type="button" class="role'+(picked.has(x.n)?' on':'')+'" aria-pressed="'+picked.has(x.n)+'" style="--c:'+x.col+';animation-delay:'+Math.min(i*.012,.5)+'s"><i></i>'+x.n+'</button>').join(''):'<p class="note">Não achou? Teu nicho também entra: conta no formulário de orçamento que a gente avalia.</p>')+(cut?'<button type="button" class="morebtn" id="nall">Ver todos os '+tot+' nichos</button>':'');const na=$('#nall');if(na)na.onclick=()=>{showAll=true;roles()}}
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;$$('#cats button').forEach(x=>x.classList.toggle('on',x==b));roles()});
 $('#nqi').addEventListener('input',roles);roles();
 const colOf=n=>(ALL.find(x=>x.n==n)||{}).col||'#7186ff';
 function rolecta(n){const box=$('#pickcta');
   if(!n){box.innerHTML='';return}
   if(!box.firstChild){
-    box.innerHTML='<div class="pbox"><div class="pmain"><b class="pbt" id="pbt"></b><div class="pchips" id="pchips"></div></div><div class="pact"><a class="cta p" id="rolecta" href="'+(DISCORD_URL||'#')+'" target="_blank" rel="noopener">Pedir orçamento <span class="free">grátis</span></a><span class="psub">✓ Sem compromisso. A mensagem já vai copiada.</span></div></div>';
-    $('#rolecta').addEventListener('click',e=>{if(!DISCORD_URL){e.preventDefault();openDC();return}
-      const t='Oi, Elevats! Peguei estes cargos no site: '+[...picked].join(', ')+'.\n\nQuero meu orçamento grátis.';
-      try{navigator.clipboard.writeText(t).then(()=>say('Mensagem copiada! Cola na DM da Elevats.'),()=>say('Fala com a gente na DM e conta teus nichos!'))}catch(err){say('Fala com a gente na DM e conta teus nichos!')}});
+    box.innerHTML='<div class="pbox"><div class="pmain"><b class="pbt" id="pbt"></b><div class="pchips" id="pchips"></div></div><div class="pact"><a class="cta p" id="rolecta" href="#orcamento" data-go="orcamento">Pedir orçamento <span class="free">grátis</span></a><span class="psub">✓ Sem compromisso. Teus cargos já vão pro formulário.</span></div></div>';
+    $('#rolecta').addEventListener('click',()=>{efFill({msg:'Cargos que peguei no site: '+[...picked].join(', ')+'.'});say('Teus cargos já foram pro formulário!')});
     $('#pchips').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;picked.delete(b.dataset.rm);roles();pickMsg()})}
   $('#pbt').textContent=n==1?'Pegou teu cargo? Agora fala com a gente.':'Pegou '+n+' cargos? Agora fala com a gente.';
   $('#pchips').innerHTML=[...picked].map(x=>'<span class="pchip"><i style="background:'+colOf(x)+'"></i>'+x+'<button type="button" data-rm="'+x+'" aria-label="Tirar '+x+'">×</button></span>').join('')}
@@ -162,11 +168,9 @@ function quiz(){const pr='<div class="qp">'+Q.map((_,i)=>'<i class="'+(i<qi?'on'
     const qb=$('#qb');if(qb)qb.onclick=()=>{qi--;quiz()};return}
   const r=REC[ans[1]];
   const txt='Oi, Elevats! Fiz o pré-diagnóstico no site.\n\nNicho: '+ans[0]+(picked.size?'\nCargos que peguei no site: '+[...picked].join(', '):'')+'\nMaior dor: '+ans[1]+'\nMarketing hoje: '+ans[2]+'\nO que eu quero: '+ans[3]+'\nServiço indicado: '+r[0]+'\n\nQuero meu orçamento grátis.';
-  qz.innerHTML=pr+'<div class="res"><span class="pk">Teu ponto de partida</span><h3>'+r[0]+'</h3><p style="color:#c6c9e6">'+r[1]+' Tudo começa com o diagnóstico completo do teu servidor.</p><label for="msgx" style="font-weight:800">Tua mensagem pra Elevats, já pronta:</label><textarea id="msgx"></textarea><p class="free-note">✓ O orçamento é grátis e sem compromisso. Tu só paga se fechar o projeto.</p><div class="actions"><a class="cta p" id="cp" href="'+(DISCORD_URL||'#')+'" target="_blank" rel="noopener">Copiar e pedir orçamento <span class="free">grátis</span></a><button class="cta g" type="button" id="rs">Refazer</button></div></div>';
+  qz.innerHTML=pr+'<div class="res"><span class="pk">Teu ponto de partida</span><h3>'+r[0]+'</h3><p style="color:#c6c9e6">'+r[1]+' Tudo começa com o diagnóstico completo do teu servidor.</p><label for="msgx" style="font-weight:800">Teu resumo (vai junto no formulário):</label><textarea id="msgx"></textarea><p class="free-note">✓ O orçamento é grátis e sem compromisso. Tu só paga se fechar o projeto.</p><div class="actions"><a class="cta p" id="cp" href="#orcamento" data-go="orcamento">Levar pro formulário <span class="free">grátis</span></a><button class="cta g" type="button" id="rs">Refazer</button></div></div>';
   $('#msgx').value=txt;burst();
-  $('#cp').addEventListener('click',e=>{if(!DISCORD_URL){e.preventDefault();openDC();return}
-    const t=$('#msgx').value;
-    try{navigator.clipboard.writeText(t).then(()=>say('Mensagem copiada! Cola na DM da Elevats.'),()=>{$('#msgx').select();say('Copia a mensagem e cola na DM da Elevats.')})}catch(err){$('#msgx').select();say('Copia a mensagem e cola na DM da Elevats.')}});
+  $('#cp').addEventListener('click',()=>{efFill({nicho:NQ[ans[0]],dor:ans[1],msg:$('#msgx').value.replace(/^Oi, Elevats! /,'').replace(/\n\nQuero meu orçamento grátis\.$/,'')});say('Teu diagnóstico já foi pro formulário!')});
   $('#rs').onclick=()=>{qi=0;ans=[];quiz()}}
 quiz();
 
@@ -184,7 +188,7 @@ const FQ=[['Vocês garantem que eu vou vender mais?','Não, e desconfia de quem 
  ['Vocês atendem meu nicho?','Games, criadores, cursos, design, lojas, tech, conteúdo +18 legal e muito mais. Dá uma olhada no #nichos.'],
  ['Vocês precisam de acesso ao meu servidor?','Só o necessário pra fazer o combinado, com permissões controladas e sigilo.'],
  ['Quanto custa?','O orçamento é grátis e sem compromisso. O valor do projeto depende do que teu negócio precisa e sai na proposta, depois do diagnóstico.'],
- ['Como eu começo?','Faz o #diagnóstico e manda a mensagem pra Elevats no Discord. O orçamento é grátis.']];
+ ['Como eu começo?','Preenche o formulário de orçamento no #bora. É grátis e a gente te responde no WhatsApp.']];
 $('#fq').innerHTML=FQ.map(f=>'<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('');
 
 /* compose box bot */
@@ -196,7 +200,7 @@ const dock=$('#dock');
 const BOTR=[[/pre[cç]o|custa|valor|quanto/,'O orçamento é grátis e sem compromisso! O valor do projeto depende do que teu negócio precisa. Bora fazer o #diagnóstico?','diagnostico'],
  [/nicho|atende|\+18|adulto|gta|rp|curso|loja|design/,'A gente atende todo tipo de negócio no Discord. Pega teu cargo no #nichos!','nichos'],
  [/servi[cç]o|faz|fazem/,'Arrumar servidor, marketing, design, texto, trazer cliente, sites e mais. Vê no #serviços.','servicos'],
- [/contato|discord|falar|chamar|fechar|contratar/,'Bora! O jeito mais rápido é fazer o #diagnóstico e mandar a mensagem no nosso Discord. O orçamento é grátis!','diagnostico'],
+ [/contato|discord|falar|chamar|fechar|contratar/,'Bora! É só preencher o formulário de orçamento no #bora. É grátis e sem compromisso!','orcamento'],
  [/garant|promet|funciona/,'Promessa de milagre a gente não faz. Olha o #sem-milagre pra entender o porquê.','sem-milagre']];
 function add(html){const d=document.createElement('div');d.innerHTML=html;dock.appendChild(d.firstChild);while(dock.children.length>8)dock.firstChild.remove();dock.scrollTop=dock.scrollHeight}
 $('#cform').addEventListener('submit',e=>{e.preventDefault();const v=$('#cmsg').value.trim();if(!v)return;$('#cmsg').value='';
@@ -226,6 +230,58 @@ setTimeout(()=>{if(!$('#funil').dataset.done)fun('A')},4000);
 /* reveal: transform only, text always visible */
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('lo');ro.unobserve(e.target)}}),{threshold:.06});
 $$('.w').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight&&!still){el.classList.add('lo');ro.observe(el)}});
+/* ===== formulário de orçamento ===== */
+const NQ={'Games e GTA RP':'Games e GTA RP','Cursos':'Cursos e mentorias','Design e criativos':'Design e criativos','Conteúdo +18':'Conteúdo +18','Loja ou produto':'Loja ou produto','Outro':'Outro'};
+const ef=$('#ef'),efSt=$('#ef-status');
+function efFill(o){if(!ef)return;
+  if(o.nicho){$('#ef-nicho').value=o.nicho;efAdult()}
+  if(o.dor){const c=ef.querySelector('input[name=dores][value="'+o.dor+'"]');if(c)c.checked=true}
+  if(o.msg){const m=$('#ef-msg');if(!m.value.includes(o.msg))m.value=(m.value?m.value+'\n\n':'')+o.msg}}
+function efAdult(){}
+const efMask=v=>{let d=v.replace(/\D/g,'');if(d.startsWith('55')&&d.length>11)d=d.slice(2);d=d.slice(0,11);
+  if(d.length<=2)return d?'('+d:'';if(d.length<=6)return '('+d.slice(0,2)+') '+d.slice(2);
+  if(d.length<=10)return '('+d.slice(0,2)+') '+d.slice(2,6)+'-'+d.slice(6);return '('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7)};
+function efErr(el,msg){const f=el.closest('.ef-f'),s=el.id=='ef-ok'?$('.ef-err-ok'):el.id=='ef-18'?$('.ef-err-18'):f&&f.querySelector('.ef-err');if(f)f.classList.toggle('bad',!!msg);if(s)s.textContent=msg||'';
+  if(el.setAttribute)el.setAttribute('aria-invalid',msg?'true':'false')}
+function efCheck(){let first=null;const bad=(el,m)=>{efErr(el,m);if(m&&!first)first=el};
+  const n=$('#ef-nome'),em=$('#ef-email'),w=$('#ef-whats'),ni=$('#ef-nicho'),ok=$('#ef-ok');
+  bad(n,n.value.trim().length<2?'Escreve teu nome.':'');
+  bad(em,!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())?'Coloca um e-mail válido.':'');
+  const wd=w.value.replace(/\D/g,'');bad(w,wd.length<10||wd.length>11?'Coloca teu WhatsApp com DDD.':'');
+  bad(ni,!ni.value?'Escolhe teu nicho.':'');
+  bad($('#ef-18'),!$('#ef-18').checked?'Confirma que tu tem 18 anos ou mais.':'');
+    bad(ok,!ok.checked?'Precisa aceitar pra gente poder te responder.':'');
+  return first}
+function efData(){const fd=new FormData(ef),o={};
+  for(const [k,v] of fd.entries()){if(k=='_honey')continue;const t=String(v).trim();if(!t)continue;o[k]=o[k]?o[k]+', '+t:t}
+  o.maior18=o.maior18?'Sim':undefined;o.aceite=o.aceite?'Sim':undefined;Object.keys(o).forEach(k=>o[k]===undefined&&delete o[k]);return o}
+const EFL={nome:'Nome',email:'E-mail',whatsapp:'WhatsApp',discord:'Discord',nicho:'Nicho',membros:'Membros',servidor:'Servidor',maior18:'Maior de 18',vende:'Já vende',dores:'Maior dor',servicos:'Quer',investimento:'Investimento por mês',inicio:'Quer começar',mensagem:'Mensagem',aceite:'Aceitou o uso dos dados'};
+const efTxt=o=>'Pedido de orçamento — Elevats\n\n'+Object.keys(EFL).filter(k=>o[k]).map(k=>EFL[k]+': '+o[k]).join('\n');
+if(ef){
+  $('#ef-whats').addEventListener('input',e=>{e.target.value=efMask(e.target.value)});
+  $('#ef-nicho').addEventListener('change',efAdult);
+  ef.addEventListener('input',e=>{const f=e.target.closest('.ef-f');if(f&&f.classList.contains('bad'))efCheck()});
+  ef.addEventListener('change',e=>{const f=e.target.closest('.ef-f');if((f&&f.classList.contains('bad'))||(e.target.id=='ef-ok'&&$('.ef-err-ok').textContent)||(e.target.id=='ef-18'&&$('.ef-err-18').textContent))efCheck()});
+  ef.addEventListener('submit',async e=>{e.preventDefault();efSt.textContent='';efSt.className='ef-status';
+    if(ef.elements._honey.value)return;
+    const first=efCheck();if(first){efSt.textContent='Confere os campos marcados em vermelho.';efSt.classList.add('bad');(first.type=='checkbox'?first:first).focus();return}
+    const o=efData(),btn=$('#ef-btn');
+    if(!FORM_ENDPOINT){efDone(o,false);return}
+    btn.disabled=true;btn.firstChild.textContent='Enviando… ';
+    let sent=false;
+    for(let i=0;i<2&&!sent;i++){try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.assign({_subject:'Novo pedido de orçamento — '+o.nome,_template:'table',_captcha:'false'},o))});let j={};try{j=await r.json()}catch(x){}sent=r.ok&&String(j.success)!=='false'}catch(err){}}
+    btn.disabled=false;btn.firstChild.textContent='Quero meu orçamento ';
+    if(sent)efDone(o,true);
+    else{efSt.innerHTML='Não deu pra enviar agora. Tenta de novo em instantes ou <button type="button" class="ef-link" id="ef-copy">copia o resumo</button> e manda no Discord.';efSt.classList.add('bad');
+      $('#ef-copy').onclick=()=>{try{navigator.clipboard.writeText(efTxt(o)).then(()=>say('Resumo copiado!'))}catch(err){}}}});
+  function efDone(o,sent){ef.hidden=true;const d=$('#ef-done');d.hidden=false;
+    const by='WhatsApp';d.querySelector('h3').textContent=sent?'Recebido! Teu orçamento tá a caminho.':'Quase lá! Falta só um passo.';d.querySelector('.ef-ok').textContent=sent?'✓':'1';
+    $('#ef-done-t').innerHTML=sent?'Valeu, '+o.nome.split(' ')[0].replace(/[<>&"]/g,'')+'! A Elevats vai te chamar no <b>'+by+'</b> em breve. Fica de olho.'
+      :'Teu pedido tá pronto. Copia o resumo e manda pra Elevats no Discord que a gente te responde no <b>'+by+'</b>.<textarea class="ef-sum" readonly>'+efTxt(o).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))+'</textarea><span class="ef-acts"><button type="button" class="cta p" id="ef-cp">Copiar resumo</button><a class="cta b" href="'+(DISCORD_URL||'#')+'" target="_blank" rel="noopener">Abrir o Discord</a></span>';
+    const cpb=$('#ef-cp');if(cpb)cpb.onclick=()=>{try{navigator.clipboard.writeText(efTxt(o)).then(()=>say('Resumo copiado! Cola na DM da Elevats.'),()=>{d.querySelector('.ef-sum').select();say('Copia o resumo e cola na DM.')})}catch(err){d.querySelector('.ef-sum').select()}};
+    if(sent)burst();d.focus({preventScroll:true});$('#orcamento').scrollIntoView({behavior:still?'auto':'smooth',block:'start'})}
+  $('#ef-new').onclick=()=>{ef.reset();efAdult();ef.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));ef.querySelectorAll('.ef-err').forEach(x=>x.textContent='');$('#ef-done').hidden=true;ef.hidden=false;$('#ef-nome').focus()};
+}
 }
 
 /* botão "Pergunta pro bot" some quando o rodapé aparece, pra não cobrir os links e as redes da Mursa */

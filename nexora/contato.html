@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedir orçamento · Nexora Web Studio</title>
+<meta name="description" content="Conte sobre o seu projeto e receba uma proposta da Nexora Web Studio com valor e prazo.">
+<meta name="theme-color" content="#120a35">
+<link rel="icon" href="/nexora/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/nexora/css/fonts.css">
+<link rel="stylesheet" href="/nexora/css/contato.css">
+<link rel="stylesheet" href="/nexora/css/mursa-footer.css">
+</head>
+<body class="nxf-page">
+<a class="nxf-skip" href="#formulario">Pular para o formulário</a>
+<div class="nxf">
+<header class="nxf-top">
+  <a class="nxf-logo" href="https://www.mursagroup.com/nexora.html" aria-label="Nexora Web Studio, ir para o início"><svg viewBox="0 0 48 44" aria-hidden="true" focusable="false"><circle cx="16" cy="11" r="9" fill="#fff"/><circle cx="32" cy="11" r="9" fill="#fff"/><circle cx="17.5" cy="11" r="4.6" fill="#150d3d"/><circle cx="33.5" cy="11" r="4.6" fill="#150d3d"/><rect x="2" y="15" width="44" height="28" rx="8" fill="#ffcc29"/><rect x="7" y="20" width="34" height="14" rx="3" fill="#7b4dff"/><path d="M20 37.5q4 3.4 8 0" fill="none" stroke="#150d3d" stroke-width="2.4" stroke-linecap="round"/></svg>nexora</a>
+  <a class="nxf-back" href="https://www.mursagroup.com/nexora.html"><svg width="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Voltar para o site</span></a>
+</header>
+
+<main class="nxf-main">
+  <section class="nxf-intro" aria-labelledby="titulo">
+    <h1 id="titulo">Bora tirar seu site <b>do papel?</b></h1>
+    <p class="nxf-lead">Conta pra gente como é o seu negócio e o que você imagina. Leva menos de 2 minutos.</p>
+    <ol class="nxf-steps">
+      <li>Você responde o formulário</li>
+      <li>A gente te chama no WhatsApp ou no e-mail</li>
+      <li>Você recebe a proposta com valor e prazo</li>
+    </ol>
+  </section>
+
+  <section class="nxf-card" id="formulario" aria-label="Formulário de orçamento">
+    <form id="nxfForm" novalidate>
+      <p class="nxf-req">Os campos com <i>*</i> são obrigatórios.</p>
+
+      <fieldset class="nxf-group">
+        <legend><span aria-hidden="true">1</span>Sobre você</legend>
+        <div class="nxf-grid">
+          <div class="nxf-field nxf-full">
+            <label class="nxf-q" for="f-nome">Seu nome <i>*</i></label>
+            <input id="f-nome" name="Nome" type="text" autocomplete="name" required placeholder="Como você se chama?">
+            <span class="nxf-err">Escreva seu nome.</span>
+          </div>
+          <div class="nxf-field">
+            <label class="nxf-q" for="f-whats">WhatsApp <i>*</i></label>
+            <input id="f-whats" name="WhatsApp" type="tel" inputmode="tel" autocomplete="tel-national" required placeholder="(11) 91234-5678">
+            <span class="nxf-err">Coloque um WhatsApp com DDD, por exemplo (11) 91234-5678.</span>
+          </div>
+          <div class="nxf-field">
+            <label class="nxf-q" for="f-email">E-mail <i>*</i></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="voce@email.com">
+            <span class="nxf-err">Coloque um e-mail válido, como voce@email.com.</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="nxf-group">
+        <legend><span aria-hidden="true">2</span>Sobre o projeto</legend>
+        <div class="nxf-grid">
+          <div class="nxf-field">
+            <label class="nxf-q" for="f-negocio">Nome do negócio <i>*</i></label>
+            <input id="f-negocio" name="Negócio" type="text" autocomplete="organization" required placeholder="Ex.: Studio Bella">
+            <span class="nxf-err">Escreva o nome do negócio. Se ainda não tem, escreva "ainda não tem nome".</span>
+          </div>
+          <div class="nxf-field">
+            <label class="nxf-q" for="f-segmento">Área de atuação <i>*</i></label>
+            <select id="f-segmento" name="Área de atuação" required>
+              <option value="">Escolha uma área</option>
+              <option>Beleza e estética</option>
+              <option>Saúde e clínicas</option>
+              <option>Academia e fitness</option>
+              <option>Restaurante e alimentação</option>
+              <option>Moda e loja</option>
+              <option>Advocacia e consultoria</option>
+              <option>Imobiliária e construção</option>
+              <option>Educação e cursos</option>
+              <option>Tecnologia</option>
+              <option>Serviços em geral</option>
+              <option>Criador de conteúdo ou artista</option>
+              <option>Outra área</option>
+            </select>
+            <span class="nxf-err">Escolha a área do seu negócio.</span>
+          </div>
+          <div class="nxf-field nxf-full" data-group="tipo">
+            <span class="nxf-q" id="q-tipo">Que tipo de site você precisa? <i>*</i></span>
+            <div class="nxf-chips" role="radiogroup" aria-labelledby="q-tipo">
+              <label class="nxf-chip"><input type="radio" name="Tipo de site" value="Site institucional" required><span>Site da empresa</span></label>
+              <label class="nxf-chip"><input type="radio" name="Tipo de site" value="Landing page"><span>Landing page</span></label>
+              <label class="nxf-chip"><input type="radio" name="Tipo de site" value="Loja virtual"><span>Loja virtual</span></label>
+              <label class="nxf-chip"><input type="radio" name="Tipo de site" value="Portfólio"><span>Portfólio</span></label>
+              <label class="nxf-chip"><input type="radio" name="Tipo de site" value="Ainda não sei"><span>Ainda não sei</span></label>
+            </div>
+            <span class="nxf-err">Escolha o tipo de site. Se tiver dúvida, marque "Ainda não sei".</span>
+          </div>
+          <div class="nxf-field nxf-full">
+            <label class="nxf-q" for="f-ideia">Conta rapidinho sobre o projeto <i>*</i></label>
+            <textarea id="f-ideia" name="Sobre o projeto" required minlength="20" placeholder="Ex.: Tenho um studio de sobrancelhas e quero um site pra mostrar meus trabalhos e receber clientes pelo WhatsApp."></textarea>
+            <span class="nxf-err">Escreva pelo menos uma frase sobre o projeto (mínimo de 20 letras).</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="nxf-group">
+        <div class="nxf-field" data-group="lgpd">
+          <label class="nxf-ok"><input type="checkbox" id="f-ok" name="Autorizou contato" value="Sim" required><span>Autorizo a Nexora Web Studio a usar estes dados só para responder meu pedido de orçamento. <i style="font-style:normal;color:#d1283a">*</i></span></label>
+          <span class="nxf-err">Marque a autorização para podermos responder.</span>
+        </div>
+        <div class="nxf-field nxf-age" data-group="idade">
+          <label class="nxf-ok"><input type="checkbox" id="f-idade" name="Maior de 18 anos" value="Sim" required><span>Tenho 18 anos ou mais. <i style="font-style:normal;color:#d1283a">*</i></span></label>
+          <span class="nxf-err">Para pedir um orçamento, é preciso ter 18 anos ou mais.</span>
+        </div>
+      </div>
+
+      <label class="nxf-hp" aria-hidden="true">Não preencha este campo<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+
+      <div class="nxf-send">
+        <button class="nxf-btn" type="submit" id="nxfSend">Enviar pedido de orçamento <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <p class="nxf-small">Sem compromisso. Você só fecha se curtir a proposta.</p>
+      </div>
+      <p class="nxf-status is-warn" id="nxfStatus" role="alert" hidden></p>
+    </form>
+
+    <div class="nxf-done" id="nxfDone" hidden tabindex="-1">
+      <svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="#48e5b0"/><path d="M28 49l13 13 27-28" fill="none" stroke="#150d3d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2>Pedido enviado!</h2>
+      <p>Valeu, <strong id="nxfNome">você</strong>. Recebemos tudo e logo vamos te chamar para conversar sobre a proposta.</p>
+      <a class="nxf-btn is-ink" href="https://www.mursagroup.com/nexora.html">Voltar para o site</a>
+    </div>
+  </section>
+</main>
+</div>
+<footer class="mursa-footer mursa-footer--cols">
+  <div class="mursa-footer__wrap">
+    <div class="mursa-footer__brand">
+      <a class="mursa-footer__logo" href="https://mursagroup.com/" target="_blank" rel="noopener" aria-label="Mursa Group (abre o site da Mursa Group)">
+        <img src="/nexora/assets/img/mursa-group-logo.png" alt="Mursa Group" width="758" height="520">
+      </a>
+      <p class="mursa-footer__tag">Qualidade que define nossa identidade.</p>
+      <ul class="mursa-social">
+      <li><a class="mursa-social__a mursa-social__a--ig" href="https://www.instagram.com/mursagroup/" target="_blank" rel="noopener" aria-label="Mursa Group no Instagram (abre em nova aba)"><span class="mursa-social__txt">Instagram</span></a></li>
+      <li><a class="mursa-social__a mursa-social__a--yt" href="https://www.youtube.com/@mursagroup" target="_blank" rel="noopener" aria-label="Mursa Group no YouTube (abre em nova aba)"><span class="mursa-social__txt">YouTube</span></a></li>
+      <li><a class="mursa-social__a mursa-social__a--tt" href="https://tiktok.com/@mursagroup" target="_blank" rel="noopener" aria-label="Mursa Group no TikTok (abre em nova aba)"><span class="mursa-social__txt">TikTok</span></a></li>
+      <li><a class="mursa-social__a mursa-social__a--x" href="https://x.com/mursagroup" target="_blank" rel="noopener" aria-label="Mursa Group no X (abre em nova aba)"><span class="mursa-social__txt">X</span></a></li>
+    </ul>
+    </div>
+    <nav class="mursa-footer__col" aria-label="Legal">
+      <p class="mursa-footer__h">Legal</p>
+      <ul><li><a href="https://www.mursagroup.com/footer/termos.html">Termos de uso</a></li><li><a href="https://www.mursagroup.com/footer/privacidade.html">Privacidade e segurança</a></li><li><a href="https://www.mursagroup.com/footer/cookies.html">Cookies</a></li></ul>
+    </nav>
+    <nav class="mursa-footer__col" aria-label="Compras">
+      <p class="mursa-footer__h">Compras</p>
+      <ul><li><a href="https://www.mursagroup.com/footer/compras.html">Compras e reembolso</a></li><li><a href="https://www.mursagroup.com/footer/afiliados.html">Programa de afiliados</a></li><li><a href="https://www.mursagroup.com/footer/aviso.html">Aviso legal</a></li></ul>
+    </nav>
+    <nav class="mursa-footer__col" aria-label="Site">
+      <p class="mursa-footer__h">Site</p>
+      <ul><li><a href="https://www.mursagroup.com/footer/propriedade.html">Propriedade intelectual</a></li><li><a href="https://www.mursagroup.com/footer/acessibilidade.html">Acessibilidade</a></li><li><a href="https://www.mursagroup.com/footer/mapa.html">Mapa do site</a></li></ul>
+    </nav>
+  </div>
+  <div class="mursa-footer__bottom">
+    <p class="mursa-footer__copy">© 2027 <strong>Mursa Group</strong>. Todos os direitos reservados.</p>
+  </div>
+</footer>
+<script src="/nexora/js/contato.js"></script>
+</body>
+</html>

@@ -541,3 +541,71 @@ html .ls-cap b { color: var(--cream); }
 /* o Bootstrap põe border-box em tudo; estes elementos usam o padrão do navegador */
 html body, html .ls-site, html .mursa-footer, html .ls-tail, html .ls-tail i { box-sizing: content-box; }
 html input { font-family: revert; font-size: revert; line-height: revert; }
+
+/* =====================================================================
+   9. CONTATO: formulário do projeto
+   ===================================================================== */
+html .ls-form { background: var(--blue); color: var(--cream); padding-top: clamp(40px, 5vw, 72px); }
+html .ls-formhead { display: grid; gap: 14px; margin-bottom: clamp(24px, 3vw, 40px); }
+html .ls-form .ls-h, html .ls-form .ls-lead { color: var(--cream); }
+html .ls-form .ls-card { display: grid; gap: clamp(22px, 2.6vw, 34px); margin: 0; padding: clamp(20px, 3.4vw, 44px); background: var(--cream); color: var(--ink); border: 5px solid var(--ink); border-radius: clamp(24px, 3vw, 36px); box-shadow: 0 14px 0 var(--ink); font-family: var(--txt); font-size: 17px; line-height: 1.45; }
+html .ls-form .ls-card[hidden] { display: none; }
+html .ls-form .ls-group { display: grid; gap: 18px; min-width: 0; margin: 0; padding: 0; border: 0; }
+html .ls-form .ls-legend { float: none; display: flex; align-items: center; gap: 12px; width: auto; max-width: 100%; margin: 0 0 2px; padding: 0; font: 850 clamp(1.3rem, 2vw, 1.7rem)/1.1 var(--big); letter-spacing: -.015em; color: var(--ink); }
+html .ls-form .ls-legend b { display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; font-weight: 850; font-size: 1.1rem; color: var(--ink); background: var(--lime); border: 3px solid var(--ink); border-radius: 13px; }
+html .ls-form .ls-row2, html .ls-form .ls-row3 { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) { html .ls-form .ls-row2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { html .ls-form .ls-row3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+html .ls-form .ls-field { display: grid; gap: 8px; min-width: 0; align-content: start; }
+html .ls-form .ls-field > label, html .ls-form .ls-label { display: block; margin: 0; font: 750 1.02rem/1.3 var(--txt); color: var(--ink); }
+html .ls-form .ls-field i, html .ls-form .ls-check i, html .ls-form .ls-note2 i { font-style: normal; color: #c8350f; }
+html .ls-form .ls-field em { font-style: normal; font-weight: 500; font-size: .9rem; color: #5b4f5f; margin-left: 4px; }
+html .ls-form input[type=text], html .ls-form input[type=email], html .ls-form input[type=tel], html .ls-form select, html .ls-form textarea {
+  display: block; width: 100%; min-height: 54px; margin: 0; padding: 12px 16px; font: 500 16px/1.4 var(--txt); color: var(--ink); background: #fff; border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 4px 0 var(--ink); box-sizing: border-box; -webkit-appearance: none; appearance: none; transition: box-shadow .15s, transform .15s, border-color .15s; }
+html .ls-form textarea { min-height: 140px; resize: vertical; }
+html .ls-form select { padding-right: 46px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 9l7 7 7-7' fill='none' stroke='%231a1020' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 20px; word-wrap: normal; text-transform: none; }
+html .ls-form ::placeholder { color: #8a7f8c; opacity: 1; }
+html .ls-form input:focus, html .ls-form select:focus, html .ls-form textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 4px var(--lime), 0 4px 0 4px var(--ink); }
+html .ls-form [aria-invalid=true] { border-color: #c8350f; background-color: #fff1ec; }
+html .ls-form .ls-err { display: block; min-height: 0; margin: 0; font: 650 .95rem/1.3 var(--txt); color: #b02a08; }
+html .ls-form .ls-err:empty { display: none; }
+html .ls-form .ls-hint { display: block; margin: -2px 0 0; font: 500 .88rem/1.3 var(--txt); color: #5b4f5f; text-align: right; }
+/* opções em pílulas (perfil e serviços) */
+html .ls-form .ls-chips2 { display: flex; flex-wrap: wrap; gap: 10px; }
+html .ls-form .ls-chip { position: relative; display: inline-flex; margin: 0; cursor: pointer; }
+html .ls-form .ls-chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+html .ls-form .ls-chip span { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 8px 16px; font: 700 .98rem/1.2 var(--txt); color: var(--ink); background: #fff; border: 3px solid var(--ink); border-radius: 999px; transition: background .15s, transform .25s var(--boing), color .15s; }
+html .ls-form .ls-chip:hover span { background: var(--pink); color: var(--ink); transform: rotate(-2deg); }
+html .ls-form .ls-chip input:checked + span { background: var(--ink); color: var(--cream); }
+html .ls-form .ls-chip input:checked + span::before { content: ""; width: 14px; height: 9px; margin-top: -4px; border-left: 3px solid var(--lime); border-bottom: 3px solid var(--lime); transform: rotate(-45deg); }
+html .ls-form .ls-chip input:focus-visible + span { outline: 4px solid var(--blue); outline-offset: 3px; }
+/* caixas de confirmação */
+html .ls-form .ls-checks { display: grid; gap: 12px; padding-top: 6px; border-top: 3px dashed #d6c8b3; }
+html .ls-form .ls-check { display: flex; gap: 12px; align-items: flex-start; margin: 0; padding-top: 10px; font: 500 1rem/1.4 var(--txt); color: var(--ink); cursor: pointer; }
+html .ls-form .ls-check input { flex: none; width: 28px; height: 28px; margin: 0; -webkit-appearance: none; appearance: none; background: #fff; border: 3px solid var(--ink); border-radius: 9px; cursor: pointer; display: grid; place-items: center; }
+html .ls-form .ls-check input:checked { background: var(--ink); }
+html .ls-form .ls-check input:checked::after { content: ""; width: 12px; height: 7px; margin-top: -3px; border-left: 3px solid var(--lime); border-bottom: 3px solid var(--lime); transform: rotate(-45deg); }
+html .ls-form .ls-check input:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
+html .ls-form .ls-check a, html .ls-form .ls-check a:hover, html .ls-form .ls-check a:focus { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+/* envio */
+html .ls-form .ls-send { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+html .ls-form .ls-send .ls-go { cursor: pointer; }
+html .ls-form .ls-send .ls-go:disabled { opacity: .7; transform: none; }
+html .ls-form .ls-note2 { margin: 0; font: 500 .95rem/1.3 var(--txt); color: #5b4f5f; }
+html .ls-form .ls-status { margin: 0; font: 700 1rem/1.4 var(--txt); color: #b02a08; }
+html .ls-form .ls-status:empty { display: none; }
+html .ls-form .ls-linkbtn { display: inline; min-height: 0; margin: 0; padding: 0; font: inherit; color: var(--blue); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+html .ls-form .ls-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+/* tela de sucesso */
+html .ls-form .ls-done { justify-items: center; text-align: center; padding-block: clamp(30px, 5vw, 60px); }
+html .ls-form .ls-done:focus { outline: none; }
+html .ls-form .ls-doneart { width: min(240px, 60vw); }
+html .ls-form .ls-doneart svg { width: 100%; height: auto; animation: ls-bob 3.6s ease-in-out infinite; }
+html .ls-form .ls-doneart .ls-ble, html .ls-form .ls-doneart svg { --c: #ff9ad5; }
+html .ls-form .ls-done h3 { margin: 0; font: 850 clamp(1.8rem, 3.6vw, 2.8rem)/1.05 var(--big); color: var(--ink); }
+html .ls-form .ls-done p { margin: 0; max-width: 46ch; font: 500 1.1rem/1.45 var(--txt); color: var(--ink); }
+@media (max-width: 600px) {
+  html .ls-form .ls-send .ls-go { width: 100%; }
+  html .ls-form .ls-chip span { font-size: .95rem; padding: 8px 14px; }
+}
+html .ls-form .ls-check a { display: inline; padding-block: 13px; margin-block: -13px; }

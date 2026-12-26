@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>VELTRIX Pop</title>
-<meta name="claude:search" content="Site da VELTRIX SOFTWARE em estilo colagem pop e zine para o público jovem: adesivos que dá para arrastar, fitas adesivas, rabiscos à mão, capas de revista para os serviços, montador de combo que imprime uma comanda, balança de desempenho, tecnologias em faixas coloridas em movimento e perguntas em conversa de chat. Visual magenta, amarelo, azul cobalto e branco com textura de papel.">
+<meta name="claude:search" content="Site da VELTRIX SOFTWARE em estilo colagem pop e zine para o público jovem: adesivos que dá para arrastar, fitas adesivas, rabiscos à mão, capas de revista para os serviços, montador de combo que imprime uma comanda, balança de desempenho, tecnologias em faixas coloridas em movimento, perguntas em conversa de chat e formulário de contato para pedir proposta. Visual magenta, amarelo, azul cobalto e branco com textura de papel.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FF2E93">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FF2E93'/%3E%3Cpath d='M13 16h11l8 20 8-20h11L37 50H27Z' fill='%23FFE600'/%3E%3C/svg%3E">
@@ -20,7 +20,7 @@
   <div class="vp-wrap vp-top-in">
     <a class="vp-logo" href="#oi" aria-label="VELTRIX, voltar ao início"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#FF2E93"/><path d="M13 16h11l8 20 8-20h11L37 50H27Z" fill="#FFE600"/></svg>VELTRIX</a>
     <nav class="vp-nav" aria-label="Principal"><a href="#vibes">O que a gente faz</a><a href="#combo">Monta seu combo</a><a href="#passos">Passo a passo</a><a href="#tecnologias">Tecnologias</a><a href="#dm">Dúvidas</a></nav>
-    <a class="vp-btn" href="https://forms.gle/sm3ruCsWf6oMagHy5" target="_blank" rel="noopener">Manda um oi</a>
+    <a class="vp-btn" href="#manda">Manda um oi</a>
     <button class="vp-burger" id="vp-burger" aria-expanded="false" aria-controls="vp-drawer" aria-label="Abrir menu"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h11M4 17h16"/></svg></button>
   </div>
   <nav class="vp-drawer" id="vp-drawer" aria-label="Menu do celular"><a href="#vibes">O que a gente faz</a><a href="#combo">Monta seu combo</a><a href="#passos">Passo a passo</a><a href="#tecnologias">Tecnologias</a><a href="#dm">Dúvidas</a><a href="#manda">Manda um oi</a></nav>
@@ -88,7 +88,7 @@
       <div class="vp-receipt-wrap">
         <div class="vp-printer" aria-hidden="true"></div>
         <div class="vp-receipt" id="vp-receipt" aria-live="polite"></div>
-        <a class="vp-btn vp-receipt-cta" href="https://forms.gle/sm3ruCsWf6oMagHy5" target="_blank" rel="noopener">Pedir minha proposta →</a>
+        <a class="vp-btn vp-receipt-cta" href="#manda" id="vp-receipt-cta">Pedir minha proposta →</a>
       </div>
     </div>
   </div>
@@ -176,11 +176,104 @@
 <section class="vp-sec vp-manda" id="manda">
   <div class="vp-wrap">
     <h2 id="vp-manda-h">Manda um oi!</h2>
-    <p>Conta sua ideia do jeito que ela estiver. A VELTRIX entende o objetivo, levanta o que precisa e volta com uma proposta clara: funcionalidades, tecnologias e prazo.</p>
-    <div class="vp-manda-btns">
-      <a class="vp-btn vp-btn-y vp-btn-big" href="https://forms.gle/sm3ruCsWf6oMagHy5" target="_blank" rel="noopener" data-burst>Contar minha ideia →</a>
+    <p class="vp-manda-lead">Conta sua ideia do jeito que ela estiver. A VELTRIX entende o objetivo, levanta o que precisa e volta com uma proposta clara: funcionalidades, tecnologias e prazo.</p>
+    <div class="vp-fcard">
+      <form class="vp-form" id="vp-form" action="https://formsubmit.co/mursagroup@gmail.com" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="Novo pedido de projeto pelo site da VELTRIX">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" class="vp-f-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <h3 class="vp-f-title">Conta pra gente sobre o seu projeto</h3>
+        <p class="vp-f-sub">Todos os campos com <b>*</b> são obrigatórios.</p>
+
+        <fieldset class="vp-f-group">
+          <legend class="vp-f-leg"><span>1</span>Quem é você</legend>
+          <div class="vp-f-grid">
+            <div class="vp-f-field vp-f-full">
+              <label for="vp-nome">Nome <b>*</b></label>
+              <input id="vp-nome" name="Nome" type="text" autocomplete="name" required maxlength="80" placeholder="Seu nome">
+              <span class="vp-f-err" id="vp-nome-err"></span>
+            </div>
+            <div class="vp-f-field">
+              <label for="vp-whats">WhatsApp <b>*</b></label>
+              <input id="vp-whats" name="WhatsApp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(11) 91234-5678">
+              <span class="vp-f-err" id="vp-whats-err"></span>
+            </div>
+            <div class="vp-f-field">
+              <label for="vp-email">E-mail <b>*</b></label>
+              <input id="vp-email" name="E-mail" type="email" inputmode="email" autocomplete="email" required placeholder="voce@email.com">
+              <span class="vp-f-err" id="vp-email-err"></span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="vp-f-group">
+          <legend class="vp-f-leg"><span>2</span>Seu projeto</legend>
+          <div class="vp-f-field">
+            <label for="vp-tipo">O que você quer criar? <b>*</b></label>
+            <select id="vp-tipo" name="Tipo de projeto" required>
+              <option value="" selected disabled>Escolha uma opção</option>
+              <option>Aplicativo para celular</option>
+              <option>Programa para computador</option>
+              <option>Sistema ou plataforma para empresa</option>
+              <option>Plataforma web ou SaaS</option>
+              <option>Inteligência artificial ou automação</option>
+              <option>Ainda não sei, quero ajuda para definir</option>
+            </select>
+            <span class="vp-f-err" id="vp-tipo-err"></span>
+          </div>
+
+          <div class="vp-f-field" role="group" aria-labelledby="vp-plat-l">
+            <span class="vp-f-lab" id="vp-plat-l">Onde ele vai rodar? <b>*</b> <i>(pode marcar mais de um)</i></span>
+            <div class="vp-f-chips" id="vp-plat">
+              <label class="vp-f-chip"><input type="checkbox" name="Plataformas" value="Android"><span>Android</span></label>
+              <label class="vp-f-chip"><input type="checkbox" name="Plataformas" value="iPhone (iOS)"><span>iPhone</span></label>
+              <label class="vp-f-chip"><input type="checkbox" name="Plataformas" value="Windows"><span>Windows</span></label>
+              <label class="vp-f-chip"><input type="checkbox" name="Plataformas" value="macOS"><span>macOS</span></label>
+              <label class="vp-f-chip"><input type="checkbox" name="Plataformas" value="Linux"><span>Linux</span></label>
+              <label class="vp-f-chip"><input type="checkbox" name="Plataformas" value="Navegador (web)"><span>Navegador (web)</span></label>
+              <label class="vp-f-chip"><input type="checkbox" name="Plataformas" value="Ainda não sei"><span>Ainda não sei</span></label>
+            </div>
+            <span class="vp-f-err" id="vp-plat-err"></span>
+          </div>
+
+          <div class="vp-f-field">
+            <label for="vp-desc">Conte sua ideia: o que ele precisa fazer e quem vai usar? <b>*</b></label>
+            <textarea id="vp-desc" name="Descrição do projeto" rows="5" required minlength="20" maxlength="3000" placeholder="Ex.: um app de agendamento para minha barbearia, onde o cliente marca o horário e recebe lembrete."></textarea>
+            <span class="vp-f-count" id="vp-desc-count">0 / 3000</span>
+            <span class="vp-f-err" id="vp-desc-err"></span>
+          </div>
+
+          <div class="vp-f-field" role="radiogroup" aria-labelledby="vp-etapa-l">
+            <span class="vp-f-lab" id="vp-etapa-l">Em que fase está o projeto? <b>*</b></span>
+            <div class="vp-f-chips">
+              <label class="vp-f-chip"><input type="radio" name="Fase do projeto" value="Só tenho a ideia" required><span>Só tenho a ideia</span></label>
+              <label class="vp-f-chip"><input type="radio" name="Fase do projeto" value="Já tenho rascunho ou design"><span>Já tenho rascunho ou design</span></label>
+              <label class="vp-f-chip"><input type="radio" name="Fase do projeto" value="Já existe e quero melhorar"><span>Já existe e quero melhorar</span></label>
+            </div>
+            <span class="vp-f-err" id="vp-etapa-err"></span>
+          </div>
+        </fieldset>
+
+        <fieldset class="vp-f-group">
+          <legend class="vp-f-leg"><span>3</span>Pra fechar</legend>
+          <label class="vp-f-check"><input type="checkbox" id="vp-idade" name="Maior de 18 anos" value="Sim" required><span>Tenho 18 anos ou mais. <b>*</b></span></label>
+          <span class="vp-f-err" id="vp-idade-err"></span>
+          <label class="vp-f-check"><input type="checkbox" id="vp-lgpd" name="Aceite do uso dos dados" value="Sim" required><span>Aceito que a VELTRIX use meus dados só para responder a este pedido. <b>*</b></span></label>
+          <span class="vp-f-err" id="vp-lgpd-err"></span>
+        </fieldset>
+
+        <button class="vp-btn vp-btn-y vp-btn-big vp-f-send" type="submit" id="vp-send">Enviar meu projeto →</button>
+        <p class="vp-f-status" id="vp-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="vp-f-done" id="vp-done" hidden tabindex="-1">
+        <span class="vp-f-stamp">Recebido!</span>
+        <h3>Valeu! Sua ideia chegou na VELTRIX.</h3>
+        <p>A gente vai ler com calma e responder pelo WhatsApp ou e-mail que você informou, com os próximos passos para a sua proposta.</p>
+        <button class="vp-btn vp-f-again" type="button" id="vp-again">Enviar outro projeto</button>
+      </div>
     </div>
-    <p class="vp-form-note">Abre um formulário rápido do Google em outra aba.</p>
     <p class="vp-slogan">Tecnologia que transforma possibilidades em realidade.</p>
   </div>
 </section>
@@ -220,5 +313,7 @@
 </footer>
 
 <script src="/veltrix/assets/js/main.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
 </body>
 </html>

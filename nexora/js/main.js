@@ -5,7 +5,7 @@
 /* >>> CONFIGURE AQUI <<<
    Link do formulário de orçamento (Google Forms). Todos os botões de pedir site abrem este link
    em uma nova aba. O mesmo endereço também está escrito no index.html, para funcionar mesmo sem JavaScript. */
-const NEXORA = { orcamento: 'https://forms.gle/tVhgDbtNgaAkYZ65A' };
+const NEXORA = { orcamento: '/nexora/contato.html' };
 
 {
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
@@ -182,5 +182,5 @@ const NEXORA = { orcamento: 'https://forms.gle/tVhgDbtNgaAkYZ65A' };
   }
 
   /* ---------- botões de orçamento ---------- */
-  if (NEXORA.orcamento) $$('[data-orc]').forEach(a => { a.href = NEXORA.orcamento; a.target = '_blank'; a.rel = 'noopener'; });
+  if (NEXORA.orcamento) $$('[data-orc]').forEach(a => { a.href = NEXORA.orcamento; });
 }
