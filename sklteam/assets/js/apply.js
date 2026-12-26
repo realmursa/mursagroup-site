@@ -69,7 +69,7 @@
     if (el === whats && v.replace(/\D/g, "").length < 10) { setErr(el, "Digite o WhatsApp com DDD."); return false; }
     if (el.type === "number") {
       var n = Number(v);
-      if (!(n >= 12 && n <= 99)) { setErr(el, "A candidatura é para quem tem 12 anos ou mais."); return false; }
+      if (!(n >= 15 && n <= 99)) { setErr(el, "A candidatura é para quem tem 15 anos ou mais."); return false; }
     }
     clearErr(el);
     return true;
